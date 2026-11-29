@@ -1,0 +1,37 @@
+---
+name: requirements-profile-to-matches
+description: Requirements for turning a student's profile into a hard-requirement filter over listings, with named cases including failures
+sources: [../mission.md, ../../prototype/src/lib/match.ts, ../../evidence-log/personas/ai-persona-01.md]
+aliases: [sub-feature 1]
+---
+
+# Sub-feature 1: profile to matches (hard-requirement filter)
+
+Code under spec: `passes()`, `suggestRelax()`, `relaxCriteria` in `prototype/src/lib/match.ts`.
+
+## Requirements
+
+- R1. A home outside the student's budget range is excluded.
+- R2. A home missing any required amenity (washer, AC, furnished, etc.) is excluded. An amenity not stated in the listing counts as not available (team decision, Oct 2026).
+- R3. When a maximum commute is set (< 60 min), a home whose commute to the chosen campus is longer is excluded. "Both campuses" uses the longer of the two.
+- R4. Bedroom and bathroom selections exclude homes that do not match ("4" and "3" mean 4+ and 3+).
+- R5. When nothing passes, return an empty list and `suggestRelax()` names the single requirement whose removal gives the most results.
+- R6. If commute is not computed yet for a home, it is not excluded for commute (shown as pending). HYPOTHESIS that this is the right default; see case C7.
+
+## Scenarios and named cases
+
+| Case | Given | Expect |
+|---|---|---|
+| C1 budget-first | P1 in `eval/fixtures/profiles.fixture.ts` | all `mustExclude` homes absent |
+| C2 amenity hard-filter | P2 (AC required) | homes without AC absent |
+| C3 size filter | P3 (2-3 bed, 2 bath) | 1-bed and 1-bath homes absent |
+| C4 **failure: nothing fits** | P4 (EUR 500-600 + washer) | empty list, no crash |
+| C5 **failure: relax hint** | P4 criteria | `suggestRelax()` returns `budget` or `amenities`, not null |
+| C6 boundary | price exactly at the budget edge | included |
+| C7 pending commute | home with no commute data, maxCommute 30 | included, marked pending |
+
+C4 is wired in `prototype/eval/match.eval.test.ts`. C5-C7 are TODO (team): add tests (see [validation.md](validation.md)).
+
+## Open (TODO (team))
+
+Persona 01's budget (about EUR 600-900) mostly means rooms; the current scope is whole flats only, so P1-P4 test flats. Decide: bring rooms back, or log a pivot ([decisions.md](../../evidence-log/decisions.md)).
