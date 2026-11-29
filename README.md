@@ -21,6 +21,12 @@ IE University, Rapid Prototyping with AI, Group Project I. International student
 | [evidence-log/personas/ai-persona-02.md](evidence-log/personas/ai-persona-02.md) | Selected persona 02: Prepared Insider (n=1); premium or early-adopter role is HYPOTHESIS |
 | [evidence-log/personas/ai-persona-03.md](evidence-log/personas/ai-persona-03.md) | Selected persona 03, supply side: Small Landlord or Agency |
 | [evidence-log/personas/drafts/](evidence-log/personas/drafts/) | Persona hypotheses 01–06: Deadline Panic Settler, Prepared Insider, Paying Guarantor Parent, Small Landlord or Agency, One-Year Master's Student, One-Semester Exchange Student |
+| [AGENTS.md](AGENTS.md) | Rules and next task for AI coding agents |
+| [agents/persona-agent.md](agents/persona-agent.md) | Persona-agent role file; a thinking aid, not evidence |
+| [briefs/](briefs/) | One work order per task group |
+| [specs/](specs/mission.md) | Constitution (mission, tech stack, roadmap) and feature specs |
+| [evidence-log/decisions.md](evidence-log/decisions.md) | Phase 2 decisions, marked PROPOSED until confirmed |
+| [evidence-log/user-feedback.md](evidence-log/user-feedback.md) | User testing protocol; no session recorded yet |
 | [prototype/README.md](prototype/README.md) | Prototype v0 link (Lovable) and PDF export (TODO: team) |
 | [supporting/verification.md](supporting/verification.md) | What "verified" means, verification levels, scam red flags, tests |
 | [supporting/market/competitors.md](supporting/market/competitors.md) | Sourced competitor table: portals, booking platforms, residences, IE housing services, AI assistants |
