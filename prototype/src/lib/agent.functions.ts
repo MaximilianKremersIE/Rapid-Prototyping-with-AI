@@ -19,10 +19,11 @@ export function scrub(s: string) {
 export async function usage(userId: string) {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const [{ data: prof }, { data: rows }] = await Promise.all([
-    supabaseAdmin.from("profiles").select("plan").eq("user_id", userId).maybeSingle(),
+    supabaseAdmin.from("profiles").select("plan, premium_until").eq("user_id", userId).maybeSingle(),
     supabaseAdmin.from("agent_usage").select("day,count").eq("user_id", userId),
   ]);
-  const premium = prof?.plan === "premium";
+  const { premiumActive } = await import("./plan");
+  const premium = premiumActive(prof);
   const today = new Date().toISOString().slice(0, 10);
   const month = today.slice(0, 7);
   let total = 0, day = 0, mon = 0;

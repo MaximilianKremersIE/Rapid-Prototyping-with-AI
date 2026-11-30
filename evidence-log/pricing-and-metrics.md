@@ -1,6 +1,6 @@
 ---
 name: pricing-and-metrics
-description: LookaHome pricing as built (Free / Premium EUR 14, one payment per search since 2026-12-01), why it might fit, and the metrics we would track; all pricing and fit claims are UNTESTED
+description: LookaHome pricing as built (Free / Premium EUR 14, one payment for 90 days since 2026-12-01), why it might fit, and the metrics we would track; all pricing and fit claims are UNTESTED
 sources: [https://looka-home-design.lovable.app/pricing (read 2026-11-30; one-time change deployed 2026-12-01), user-feedback.md, personas/ai-persona-01.md, personas/ai-persona-02.md, experiment-card.md, decisions.md]
 aliases: [pricing, metrics, business model]
 ---
@@ -11,9 +11,9 @@ Labels as in [assumptions.md](assumptions.md#evidence-status-labels). **No stude
 
 ## Pricing as built (live site, updated 2026-12-01)
 
-**Changed on 2026-12-01: Premium is a one-time payment, not a subscription** ([decision 10](decisions.md)). Reason: the value is tied to a deadline. A student needs Premium for one intense search window (from first look to signing), not month after month. The amount stays EUR 14 as a placeholder. Neither the model nor the amount has been tested with students.
+**Changed on 2026-12-01: Premium is a one-time payment, not a subscription** ([decision 10](decisions.md)). Reason: the value is tied to a deadline. A student needs Premium for one intense search window (from first look to signing), not month after month. Premium lasts 90 days from unlocking and does not renew ([decision 13](decisions.md)). The amount stays EUR 14 as a placeholder (Francisco, 2026-12-01). Neither the model, the 90 days nor the amount has been tested with students.
 
-| | Free | Premium (EUR 14, one-time, for the whole search) |
+| | Free | Premium (EUR 14, one payment, 90 days) |
 |---|---|---|
 | Questionnaire and ranked matches | all | all |
 | Home detail views (address, photos, link, description) | 3 | unlimited |
@@ -47,7 +47,7 @@ The site labels this "prototype pricing for research purposes". Users cannot upg
 | f | € per payment | Fixed collection fee per one-time payment. |
 | r | fraction of the price | Percentage collection fees, expressed as a decimal below 1. |
 
-With one payment per student and prices stated before tax, the **break-even floor** is **(B / N + f) / (1 − r)** in € per paying student, for N greater than zero, where B must cover everything those students use during their whole search (spread over several months if the search lasts longer than one). At the €14 price, the cost allowance per paying student is at most €14 × (1 − r) − f, for the full search, not per month. Record any omitted overhead before using this as a business-wide floor. With no paying students or measured operating spend, the current numerical floor is unknown.
+With one payment per student and prices stated before tax, the **break-even floor** is **(B / N + f) / (1 − r)** in € per paying student, for N greater than zero, where B must cover everything those students use during their 90 days of Premium. At the €14 price, the cost allowance per paying student is at most €14 × (1 − r) − f, for the full 90 days, not per month. Record any omitted overhead before using this as a business-wide floor. With no paying students or measured operating spend, the current numerical floor is unknown.
 
 For the AI line in a scenario, multiply successful first-turn questions per month by the measured € per successful first-turn answer. Budget separately for message drafts, summaries and other usage outside that benchmark. The deterministic shortlist uses no model calls. [Benchmark and scoring sheet](../prototype/cost-benchmark.md)
 

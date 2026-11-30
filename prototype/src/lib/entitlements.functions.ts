@@ -72,7 +72,7 @@ export const redeemDemoCode = createServerFn({ method: "POST" })
       return { ok: false as const, error: "wrong" as const };
     }
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.from("profiles").update({ plan: "premium", plan_source: "demo" }).eq("user_id", context.userId);
+    const { error } = await supabaseAdmin.from("profiles").update({ plan: "premium", plan_source: "demo", premium_until: (await import("./plan")).premiumUntil() }).eq("user_id", context.userId);
     if (error) throw new Error("Could not unlock Premium.");
     await logEvent("demo_code_redeemed", context.userId);
     return { ok: true as const };
@@ -82,7 +82,7 @@ export const switchToFree = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.from("profiles").update({ plan: "free", plan_source: null }).eq("user_id", context.userId);
+    const { error } = await supabaseAdmin.from("profiles").update({ plan: "free", plan_source: null, premium_until: null }).eq("user_id", context.userId);
     if (error) throw new Error("Could not switch plan.");
     return { ok: true };
   });

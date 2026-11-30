@@ -3,6 +3,7 @@ import { useSyncExternalStore } from "react";
 import type { Criteria } from "./match";
 import { supabase } from "@/integrations/supabase/client";
 import { track } from "./entitlements.functions";
+import { premiumActive } from "./plan";
 
 export type Priority = "price" | "commute" | "area" | "space";
 export type Answers = Criteria & {
@@ -177,7 +178,7 @@ async function loadAccount(user: User) {
   }
   let answers = (profile?.answers as Answers | null) ?? null;
   let favList = (favs ?? []).map((f) => f.listing_id).filter((x): x is string => !!x);
-  const plan: Plan = profile?.plan === "premium" ? "premium" : "free";
+  const plan: Plan = premiumActive(profile) ? "premium" : "free";
 
   // First sign-in on this device: move everything from the browser into the account.
   if (local && profile) {

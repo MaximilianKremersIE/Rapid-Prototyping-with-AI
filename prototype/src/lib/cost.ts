@@ -1,4 +1,4 @@
-// What a student can know about the monthly cost of a home (user test P1, 30 Nov 2026).
+// What a student can know about the monthly cost of a home (user test PT1, 30 Nov 2026).
 // idealista gives the rent; utilities are only "included" when the listing says so. Otherwise
 // their amount is not displayed and the total monthly cost cannot be confirmed yet.
 import type { Listing } from "@/data/listings";

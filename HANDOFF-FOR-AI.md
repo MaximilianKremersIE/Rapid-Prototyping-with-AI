@@ -2,7 +2,7 @@
 
 Give this whole file to your AI (Claude, ChatGPT, Gemini, Codex) at the start of a session, then name the task you own from the team's to-do doc. If your AI can open the repository, it should read `AGENTS.md` first; this file adds the context that is not in the code.
 
-**Written:** 2026-11-30, 15:00 Madrid; **updated 15:20** after the live site was republished; **updated 2026-12-01, 00:30** after acting on the first user test (participant P1). By Claude for Francisco, who has handed the remaining work to the team.
+**Written:** 2026-11-30, 15:00 Madrid; **updated 15:20** after the live site was republished; **updated 2026-12-01, 00:30** after acting on the first user test (participant PT1). By Claude for Francisco, who has handed the remaining work to the team.
 
 ## 1. What the project is
 
@@ -87,8 +87,8 @@ Owners are in the team's doc "LookaHome — What's left before the final hand-in
 
 | Task | Change these files | Notes |
 |---|---|---|
-| User testing round 1 (≥3 real IE international first-time renters) | `evidence-log/user-feedback.md` | **1 of 3 done** (P1, 30 Nov, William). Two more needed, ideally persona 01 (P1's budget is persona 02 level). Also: check P1's flat listing (pets, utilities) and the summary against the recording |
-| Change from round 1, then retest (round 2) | `user-feedback.md` (Round 2 table) | **Change is done and live** (R7 utilities line, R8 no stock photos; tests U1-U3, N1-N2). Left: run the retest with P1 on the same flat, using the plan in `user-feedback.md`, and record the outcome |
+| User testing round 1 (≥3 real IE international first-time renters) | `evidence-log/user-feedback.md` | **1 of 3 done** (PT1, 30 Nov, William). Two more needed. PT1 counts as eligible (budget shared by two people, about €900–950 each). Also: check PT1's flat listing (pets, utilities) and the summary against the recording |
+| Change from round 1, then retest (round 2) | `user-feedback.md` (Round 2 table) | **Change is done and live** (R7 utilities line, R8 no stock photos; tests U1-U3, N1-N2). Left: run the retest with PT1 on the same flat, using the plan in `user-feedback.md`, and record the outcome |
 | Confirm ground truth with a person | `prototype/eval/fixtures/profiles.fixture.ts`, both `specs/*/validation.md` | Label blind, set the threshold before running `npm test`, then record score + `git rev-parse --short HEAD`. Open disagreements: P1 (algorithm F10 vs label F09), P2 (F05 vs F11) |
 | Rotate keys (owner: Francisco) | Google Cloud → Credentials (Maps key: restrict to the LookaHome domain), Lovable → project settings → Secrets (`ADMIN_PASSCODE`, `DEMO_PREMIUM_CODE`) | A person types new secrets, never an AI. Record the date in `evidence-log/decisions.md` row 6 |
 | Signed-in live tests and prompt-injection try | `prototype/security-review.md`, `specs/roadmap.md` Current behaviour | Use a test account, never real personal data |
@@ -103,7 +103,7 @@ Owners are in the team's doc "LookaHome — What's left before the final hand-in
 
 ## 6b. Done on 30 Nov and 1 Dec (don't redo)
 
-- 1 Dec: P1 changes deployed and verified by hash (utilities line, no stock photos, one-time Premium, footer `v2026.12.01-final`). Docs, specs and deck slide 7 updated.
+- 1 Dec: PT1 changes deployed and verified by hash (utilities line, no stock photos, one-time Premium, footer `v2026.12.01-final`). Docs, specs and deck slide 7 updated.
 
 - The database hardening is applied live: free view cap, AI and favourites caps enforced in the database, the keyword function is no longer callable by browsers, and saved answers have a size limit.
 - The reviewed code fixes are live, with the footer version label.

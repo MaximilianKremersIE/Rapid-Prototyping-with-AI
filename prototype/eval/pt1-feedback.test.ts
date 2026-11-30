@@ -1,4 +1,4 @@
-// Round 1 user test (participant P1, not fixture profile P1; 30 Nov 2026, evidence-log/user-feedback.md): P1 could not tell the monthly
+// Round 1 user test (participant PT1; 30 Nov 2026, evidence-log/user-feedback.md): PT1 could not tell the monthly
 // cost without help (utilities unknown), and chose a "visual favourite" from a card photo.
 // Requirements: specs/2026-11-29-ranking-and-commute/requirements.md R7 (cost line) and R8 (no stand-in photos).
 import { describe, it, expect } from "vitest";
@@ -8,7 +8,7 @@ import type { Listing } from "@/data/listings";
 
 const base: Listing = { id: "T1", type: "flat", address: "x", area: "Madrid", price: 1300, sizeM2: 60, baths: 1, feel: "quiet", bedrooms: 2 };
 
-describe("Round 1 participant P1 fixes", () => {
+describe("Round 1 participant PT1 fixes", () => {
   it("U1 (R7): rent is shown and utilities are 'not displayed' when the listing does not state them", () => {
     const c = costOf(base);
     expect(c.rent).toBe(1300);
