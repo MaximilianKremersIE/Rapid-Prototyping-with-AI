@@ -22,6 +22,7 @@ IE University, Rapid Prototyping with AI, Group Project I. International student
 | [evidence-log/personas/ai-persona-03.md](evidence-log/personas/ai-persona-03.md) | Selected persona 03, supply side: Small Landlord or Agency |
 | [evidence-log/personas/drafts/](evidence-log/personas/drafts/) | Persona hypotheses 01–06: Deadline Panic Settler, Prepared Insider, Paying Guarantor Parent, Small Landlord or Agency, One-Year Master's Student, One-Semester Exchange Student |
 | [AGENTS.md](AGENTS.md) | Rules and next task for AI coding agents |
+| [HANDOFF-FOR-AI.md](HANDOFF-FOR-AI.md) | Context file to give any team member's AI before working on open tasks |
 | [agents/persona-agent.md](agents/persona-agent.md) | Persona-agent role file; a thinking aid, not evidence |
 | [briefs/](briefs/) | One work order per task group |
 | [specs/](specs/mission.md) | Constitution (mission, tech stack, roadmap) and feature specs |
