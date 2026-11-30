@@ -2,7 +2,7 @@
 export type FeelKey = "lively" | "student" | "upscale" | "quiet" | "outer";
 
 const norm = (s: string) =>
-  s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+  s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 
 const N_LIVELY = ["palacio", "sol", "embajadores", "lavapies", "cortes", "justicia", "chueca", "universidad", "malasana", "la latina"];
 const N_STUDENT = ["arguelles", "ciudad universitaria", "gaztambide", "vallehermoso", "moncloa"];

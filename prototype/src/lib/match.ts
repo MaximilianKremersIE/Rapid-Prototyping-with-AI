@@ -81,6 +81,7 @@ export function passes(l: Listing, c: Criteria, ins: Insights | undefined) {
   return true;
 }
 
+
 const norm = (vals: (number | undefined)[], higherBetter: boolean) => {
   const known = vals.filter((v): v is number => v != null);
   const lo = Math.min(...known);

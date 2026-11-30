@@ -54,7 +54,7 @@ Result: no matches, and no `.env` file has ever been committed. The one hard-cod
 | B6 | Medium | A network error showed the paywall | Code: error with Retry |
 | B8 | Medium | New commute data hidden until the next sync | Code: cache cleared after computing |
 | B9 | Medium | Assistant conversations expired at creation for past arrivals | Code |
-| B10 | Low | Calendar (.ics) semicolons not escaped | Code |
+| B10 | Low | Calendar (.ics) semicolons not escaped | **Not a live bug**: an export copy error, fixed in the repo copy (see Export fidelity check) |
 | B11 | Low | Pricing page and checkout disagreed on "coming soon" | Code |
 | B12-14 | Low | UTC "today"; unknown bedrooms counted as studio; endless loading on failed account load | Not fixed; logged |
 
@@ -64,4 +64,12 @@ Checked and fine: every user-data server function requires sign-in and takes the
 
 A separate reviewer agent read the fixer's diff. It found two must-fix problems, both fixed by the lead agent before commit: (1) charging after the AI reply had made parallel requests bypass the free cap, because a failed charge was only logged, so the charge now fails closed in the assistant, landlord helper and arrival tasks; (2) the per-client lockout trusted the client-controlled `x-forwarded-for` header and dropped the global limit, so it now uses only `cf-connecting-ip` (salted hash) plus a global backstop. A minor issue (answers typed while the account loads could be overwritten) was also fixed. After the fixes: `tsc` 0 errors, 18/18 tests, build OK.
 
-**Residual risk:** the atomic caps (S1, S4, S5) only hold once `db-hardening/2026-11-30_security_caps.sql` is applied to the live database; until then the caps are checked in code, which a determined user can race. None of the code fixes are on the live site until the code is published from Lovable.
+## Applied to the live site (2026-11-30, ~15:05 Madrid)
+
+- **Database:** `db-hardening/2026-11-30_security_caps.sql` applied to the live Lovable Cloud database with the owner's approval. Checked afterwards: view-cap trigger present, AI and favourites caps in the functions, `listing_features` no longer callable by browsers, answers size check present; no existing free user was over the 3-view cap.
+- **Code:** the reviewed fixes were applied in a Lovable draft, verified file by file against this repo (SHA-256 of every changed file matches `prototype/src` at the same commit, except one line, below), merged and published. The footer shows `v2026.11.30-final`.
+- **One known difference:** Lovable's `src/lib/maps.ts` still has the Google Maps browser key as a fallback; this repo reads it from `VITE_GOOGLE_MAPS_KEY` only. A browser Maps key is public by design and must be restricted by HTTP referrer in Google Cloud; rotating it is TODO (team).
+
+## Export fidelity check
+
+Every exported file was compared by SHA-256 against Lovable commit `588a306`: 145 identical, 6 intentionally different (`.gitignore`, `README.md`, `package.json`, `tsconfig.json`, `vite.config.ts`, `maps.ts`), and 5 with copy errors made by the export agents, all fixed on 2026-11-30: whitespace in `auth-middleware.ts` and `match.ts`, a decoded `\u0300-\u036f` escape in `fair.ts` and `feel.ts` (same behaviour), and one dropped backslash in `arrival.ts`. **Correction:** finding B10 (calendar semicolons) was that export copy error, not a bug in the live app.
