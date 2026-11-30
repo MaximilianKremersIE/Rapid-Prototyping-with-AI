@@ -1,0 +1,57 @@
+LookaHome | Independent shortlist review
+
+Reviewer _______________________    Date _______________________
+
+Use this sheet on its own. For each profile, consider all 12 flats. List
+every ID that breaks at least one must-have. From the remaining flats,
+choose the three homes you would put on this student's shortlist. Any order
+is fine. If fewer than three qualify, list them all. If none qualify, enter
+“none”. Include a reason for a close call. Save your answers before opening
+the previous labels or the app results.
+
+Student profiles
+
+P1  This student puts budget first. €700–1,100 per month, a washer and
+    at most 40 minutes to each campus are must-haves.
+P2  This student values being close to campus. €800–1,500 per month, AC
+    and at most 30 minutes to each campus are must-haves.
+P3  €1,200–2,500 per month, two or three bedrooms and two bathrooms.
+P4  €500–600 per month and a washer.
+
+All homes are whole flats. Budget and time limits include the endpoints.
+Tower and Molina are commute times in minutes. Metro, Gym and Market are
+walking times in minutes. The 12 listings below are synthetic.
+
+Flat  €/mo  m²  Beds  Baths  Area feel  Tower  Molina  Metro  Gym  Market  Washer  AC
+F01   950   55  1     1      student    20     25      3      6    2       Yes     Yes
+F02   1100  60  2     1      quiet      25     22      4      8    3       Yes     No
+F03   780   45  1     1      outer      55     50      5      10   4       Yes     No
+F04   1400  80  2     2      upscale    15     18      2      5    2       Yes     Yes
+F05   880   50  1     1      lively     30     28      2      4    1       No      Yes
+F06   1250  70  2     1      quiet      35     30      6      9    5       Yes     Yes
+F07   1900  95  3     2      upscale    18     20      3      7    3       Yes     Yes
+F08   700   40  1     1      outer      48     52      8      14   9       Yes     No
+F09   1050  58  2     1      student    22     40      4      6    2       Yes     Yes
+F10   990   52  1     1      lively     38     34      3      5    2       Yes     No
+F11   1300  65  2     2      student    28     26      5      8    4       Yes     Yes
+F12   820   48  1     1      quiet      42     38      7      12   6       Yes     Yes
+
+P1
+  Excluded IDs and failed must-haves _____________________________________
+  Shortlist IDs __________________________________________________________
+  Reason for a close call ________________________________________________
+
+P2
+  Excluded IDs and failed must-haves _____________________________________
+  Shortlist IDs __________________________________________________________
+  Reason for a close call ________________________________________________
+
+P3
+  Excluded IDs and failed must-haves _____________________________________
+  Shortlist IDs __________________________________________________________
+  Reason for a close call ________________________________________________
+
+P4
+  Excluded IDs and failed must-haves _____________________________________
+  Shortlist IDs __________________________________________________________
+  Reason for a close call ________________________________________________

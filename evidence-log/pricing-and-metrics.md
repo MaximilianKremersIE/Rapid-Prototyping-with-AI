@@ -29,7 +29,35 @@ The site labels this "prototype pricing for research purposes". Users cannot upg
 
 ## Fit with the current scope (observed)
 
-On 2026-11-30 the live questionnaire reported **600 whole flats** in the database for EUR 500-4,000 and **30** at EUR 500-950 (about 5%). Persona 01 budgets about EUR 600-900, so most of them would see few or no matches. This follows from the 2026-11-30 decision to keep whole flats only ([decisions.md](decisions.md), row 1b).
+**Measured inventory snapshot.** On 2026-11-30 the live questionnaire reported **600 whole flats** at EUR 500–4,000 and **30** at EUR 500–950 (5%). The 30 flats clear a price screen only. [Whole-flat scope decision, row 1b](decisions.md)
+
+**HYPOTHESIS.** Students in persona 01, whose budget is about EUR 600–900, may see few or no matches once their other requirements apply. The snapshot leaves both student-level match coverage and willingness to pay unmeasured.
+
+## What price would cover costs?
+
+**HYPOTHESIS for operating costs.** A break-even price in euros still needs billing and usage evidence. Use the same month and currency for these inputs.
+
+| Input | Unit | How to obtain it |
+|---|---|---|
+| B | € per month | All AI charges for paid and free users, plus incremental hosting, Maps and support costs assigned to this service. Include charged failures and multi-turn summaries. |
+| N | paying subscriber-months in that month | Paid subscriptions, or an explicitly labelled scenario. The prototype has no checkout. |
+| f | € per paying subscriber-month | Fixed collection fees under the assumed monthly billing arrangement. |
+| r | fraction of monthly price | Percentage collection fees, expressed as a decimal below 1. |
+
+With one monthly payment per subscriber and prices stated before tax, the **monthly break-even floor** is **(B / N + f) / (1 − r)** in € per paying subscriber-month, for N greater than zero. At the €14 price, the cost allowance B/N is at most €14 × (1 − r) − f. Record any omitted overhead before using this as a business-wide floor. With no paying subscribers or measured operating spend, the current numerical floor is unknown.
+
+For the AI line in a scenario, multiply successful first-turn questions per month by the measured € per successful first-turn answer. Budget separately for message drafts, summaries and other usage outside that benchmark. The deterministic shortlist uses no model calls. [Benchmark and scoring sheet](../prototype/cost-benchmark.md)
+
+## Presentation metric and three guardrails
+
+These are **proposed targets**. The signing outcome uses Card 2's 5–10-person pilot. The guardrails can be observed in the initial usability round with at least three participants. Report counts alongside percentages.
+
+| Role | Measure and denominator | Proposed target | Evidence today / collection method |
+|---|---|---|---|
+| Main outcome | Pilot students who confirm signing a home meeting every original must-have at least 21 days before arrival ÷ all enrolled pilot students | ≥60%, from Card 2 | Unmeasured. Use intake, arrival and signing dates. Report missing follow-up separately and keep those students in the denominator. [Concierge pilot](experiment-card.md#card-2-concierge-pilot) |
+| Guardrail 1 · coverage | Persona-01 participants with at least one match on their original profile ÷ all persona-01 participants who submit a profile | At least two thirds in the initial usability round, a proposed threshold | Unmeasured. Record count of matches before anyone accepts a relaxation. The inventory snapshot alone cannot answer this. |
+| Guardrail 2 · must-haves | Displayed homes with a **confirmed** violation of a participant's active hard requirements ÷ displayed homes checked | Zero confirmed violations | Unmeasured with real participants. Check each displayed shortlist against the saved profile and available listing facts. Count unknown facts separately, including commutes shown as pending. Report zero checked homes as no observation. |
+| Guardrail 3 · relevance | Participants who say their initial top three match what they would pick ÷ all participants in the first test round | ≥2 of 3, from the proposed user-test threshold | Unmeasured. Capture the student's own answer and the number of homes shown. If fewer than three appear, record that and keep the participant in the denominator without a top-three endorsement. [User-test protocol](user-feedback.md) |
 
 ## Metrics we would track
 
@@ -42,4 +70,4 @@ On 2026-11-30 the live questionnaire reported **600 whole flats** in the databas
 | Free to Premium | share of profiles that hit the 3-view cap and then try Premium | `events` (`agent_cap_hit`, views) | not measured; no real payment exists |
 | Cost per successful task | AI spend divided by questions answered correctly | [cost-benchmark.md](../prototype/cost-benchmark.md) | not measured |
 
-TODO (team): pick the 2 metrics we report in the presentation and their target values.
+TODO (team): confirm the proposed presentation targets before collecting data, then record the dated observations and sample sizes.

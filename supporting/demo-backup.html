@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LookaHome · Offline demo backup</title><style>
+:root{color-scheme:light;--ink:#172e29;--muted:#465d56;--line:#cbd6cc;--paper:#f7f7f0;--accent:#155f50}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 Manrope,"Helvetica Neue",Arial,sans-serif}
+header,main,footer{max-width:980px;margin:auto;padding-inline:clamp(20px,5vw,60px)}
+header{display:flex;align-items:baseline;gap:16px;justify-content:space-between;padding-top:24px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+header strong{font:600 1.65rem Georgia,serif}header span,.category{font-size:.77rem;letter-spacing:.1em;text-transform:uppercase;font-weight:650;color:var(--muted)}
+main{padding-top:30px;padding-bottom:28px}.screen{display:none}.screen:target,body:not(:has(.screen:target)) #profile{display:block}
+.category{margin:0 0 8px}h1{font:normal clamp(2.1rem,5vw,3.8rem)/1.08 Georgia,serif;letter-spacing:-.035em;margin:0 0 14px;text-wrap:balance}
+.lead{font-size:clamp(1rem,2vw,1.2rem);max-width:65ch;color:var(--muted);margin:0 0 22px}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);margin:0 0 16px}
+dl div{padding:12px 10px 12px 0;border-bottom:1px solid var(--line)}dt{color:var(--muted);font-size:.85rem}dd{font:normal 1.4rem Georgia,serif;margin:3px 0}
+details{margin-top:10px;font-size:.92rem}details summary{cursor:pointer;color:var(--accent);width:fit-content}details p{max-width:65ch}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}caption{text-align:left;color:var(--muted);font-size:.9rem;margin-bottom:8px}th,td{text-align:left;padding:13px 10px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line)}tbody th{white-space:nowrap}td:last-child{font-size:.88rem}
+.hint{border-left:4px solid var(--accent);background:#e8eee6;padding:17px 22px}.hint p{margin:5px 0 0}
+nav{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:24px}a{color:var(--accent)}a.action{display:inline-block;background:var(--accent);color:white;padding:11px 18px;font-size:.96rem;font-weight:620;text-decoration:none;border-radius:4px}a.secondary{font-size:.94rem;text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:3px solid #a34a10;outline-offset:3px}.screen:focus{outline:none}
+footer{padding-top:14px;padding-bottom:16px;color:var(--muted);font-size:.84rem;border-top:1px solid var(--line)}
+@media(max-width:600px){main{padding-top:22px}dl{grid-template-columns:1fr}dd{font-size:1.13rem}dl div{padding-block:7px}th,td{font-size:.82rem;padding:8px 6px 8px 0}td:last-child{font-size:.77rem}header span{font-size:.63rem}header{gap:7px}}
+@media print{.screen{display:block;break-inside:avoid}nav{display:none}}
+</style></head>
+<body><header><strong>LookaHome</strong><span>Offline demo backup</span></header>
+<main>
+<section class="screen" id="profile" tabindex="-1" aria-labelledby="profile-title"><p class="category">Questionnaire · P1</p><h1 id="profile-title">Find a flat for two campuses</h1><p class="lead">Review this student’s saved answers, then see which homes meet every must-have.</p><dl><div><dt>What's your monthly budget?</dt><dd>€700–€1,100 per month</dd></div>
+<div><dt>Which campus will you spend most time at?</dt><dd>Both IE campuses</dd></div>
+<div><dt>Max commute</dt><dd>40 minutes to each campus</dd></div>
+<div><dt>Any must-haves?</dt><dd>Washing machine</dd></div></dl><details><summary>Other answers</summary><p>Whole flat · 10-month stay · arrival date open · any bed or bath count · any neighbourhood · no nearby-place requirement · default ranking priorities · no extra notes.</p></details><nav aria-label="Walkthrough controls"><a class="action" href="#shortlist">See my matches</a>
+<a class="secondary" href="#tight-budget">Try the smaller budget</a></nav></section>
+
+<section class="screen" id="shortlist" tabindex="-1" aria-labelledby="shortlist-title"><p class="category">Ranked shortlist · P1</p><h1 id="shortlist-title">4 homes fit the student’s profile</h1><p class="lead">Each passing flat has a washer, falls within €700–€1,100 and is within 40 minutes of both campuses.</p><div class="scroll"><table><caption>First three passing flats by rank</caption><thead><tr><th>Rank · Flat</th><th>Monthly rent</th><th>IE Tower / Molina</th><th>Why it fits</th></tr></thead><tbody><tr data-flat="F01"><th scope="row">#1 · F01</th><td>€950</td><td>20 / 25 min</td><td>20 min to IE Tower by public transport<br>€150 under your budget</td></tr>
+<tr data-flat="F02"><th scope="row">#2 · F02</th><td>€1,100</td><td>25 / 22 min</td><td>22 min to María de Molina by public transport<br>Supermarket 3 min walk</td></tr>
+<tr data-flat="F10"><th scope="row">#3 · F10</th><td>€990</td><td>38 / 34 min</td><td>Supermarket 2 min walk<br>€110 under your budget</td></tr></tbody></table></div><nav aria-label="Walkthrough controls"><a class="action" href="#tight-budget">Try the smaller budget</a>
+<a class="secondary" href="#profile">Review this profile</a></nav></section>
+
+<section class="screen" id="tight-budget" tabindex="-1" aria-labelledby="tight-budget-title"><p class="category">Questionnaire · P4</p><h1 id="tight-budget-title">Try a €600 monthly limit</h1><p class="lead">This second student also requires a washer and leaves the commute open.</p><dl><div><dt>What's your monthly budget?</dt><dd>€500–€600 per month</dd></div>
+<div><dt>Which campus will you spend most time at?</dt><dd>Both IE campuses</dd></div>
+<div><dt>Max commute</dt><dd>No limit</dd></div>
+<div><dt>Any must-haves?</dt><dd>Washing machine</dd></div></dl><details><summary>Other answers</summary><p>Whole flat · 10-month stay · arrival date open · any bed or bath count · any neighbourhood · no nearby-place requirement · default ranking priorities · no extra notes.</p></details><nav aria-label="Walkthrough controls"><a class="action" href="#empty">See my matches</a>
+<a class="secondary" href="#profile">Return to the first profile</a></nav></section>
+
+<section class="screen" id="empty" tabindex="-1" aria-labelledby="empty-title"><p class="category">Empty shortlist · P4</p><h1 id="empty-title">0 homes meet these must-haves</h1><p class="lead">None of the 12 fixture flats fits €500–€600 with a washer.</p><div class="hint"><strong>Try widening your budget range.</strong><p>Applying this suggestion changes the range to €500–€4,000 per month. A washer is still required.</p></div><nav aria-label="Walkthrough controls"><a class="action" href="#relaxed">Relax this filter</a>
+<a class="secondary" href="#tight-budget">Keep my budget</a></nav></section>
+
+<section class="screen" id="relaxed" tabindex="-1" aria-labelledby="relaxed-title"><p class="category">Updated shortlist · P4</p><h1 id="relaxed-title">11 homes fit the wider budget</h1><p class="lead">The budget now spans €500–€4,000. Every passing flat still has a washer.</p><div class="scroll"><table><caption>First three passing flats by rank</caption><thead><tr><th>Rank · Flat</th><th>Monthly rent</th><th>IE Tower / Molina</th><th>Why it fits</th></tr></thead><tbody><tr data-flat="F01"><th scope="row">#1 · F01</th><td>€950</td><td>20 / 25 min</td><td>20 min to IE Tower by public transport<br>Supermarket 2 min walk</td></tr>
+<tr data-flat="F04"><th scope="row">#2 · F04</th><td>€1,400</td><td>15 / 18 min</td><td>15 min to IE Tower by public transport<br>Metro 2 min walk</td></tr>
+<tr data-flat="F02"><th scope="row">#3 · F02</th><td>€1,100</td><td>25 / 22 min</td><td>22 min to María de Molina by public transport<br>Supermarket 3 min walk</td></tr></tbody></table></div><nav aria-label="Walkthrough controls"><a class="action" href="#profile">Restart walkthrough</a>
+<a class="secondary" href="#empty">Restore €600 limit</a></nav></section>
+</main><footer>Local walkthrough with 12 synthetic flats. The live app has a ten-step questionnaire and account sign-in. This backup condenses the saved answers and displays results captured from the repository’s matching rules.</footer>
+<!-- SHA-256 of the matching inputs and implementation used to capture these snapshots
+prototype/src/lib/match.ts 277a4328cb6ac8859ab507e8e5811172d231292c794b12d4a4d047c2085c8240
+prototype/eval/fixtures/profiles.fixture.ts e292da51f258ba31bad43651e053906cf6a2229e1466b2b8f82e92f160c28b20
+prototype/eval/fixtures/listings.fixture.ts bc54be05688a93983f3eac085a370de2aefb46b55ac9ae897604f6e415acc30d
+-->
+</body></html>
