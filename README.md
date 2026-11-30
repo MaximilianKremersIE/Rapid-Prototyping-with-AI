@@ -51,7 +51,9 @@ IE University, Rapid Prototyping with AI, Group Project I. International student
 | Validation against ground truth | [first-labeller results](specs/2026-11-29-ranking-and-commute/validation.md); second labeller pending |
 | Decisions | [evidence-log/decisions.md](evidence-log/decisions.md) |
 | User testing | [evidence-log/user-feedback.md](evidence-log/user-feedback.md): **no session recorded yet** |
-| Deployment | [prototype/DEPLOYMENT.md](prototype/DEPLOYMENT.md): live on Lovable, not yet from this repo |
+| Deployment | [prototype/DEPLOYMENT.md](prototype/DEPLOYMENT.md): live site https://looka-home-design.lovable.app runs the reviewed code (footer `v2026.11.30-final`), published from Lovable |
+| Presentation | TODO (team): link the deck here |
+| Backup demo | TODO (team): link the recording here |
 | AI use | [evidence-log/ai-usage-log.md](evidence-log/ai-usage-log.md) |
 
-**Known gaps:** user testing not done; one labeller only; whole flats only, so persona 01 is served only where a flat fits their budget; database hardening written but not applied to the live site; fixes in the repo not yet published to the live site (Lovable); cost per task not measured; legal review not done; experiment Cards 1-3 not run.
+**Known gaps:** user testing not done; one labeller only; whole flats only, so persona 01 is served only where a flat fits their budget; cost per task not measured; legal review not done; experiment Cards 1-3 not run.

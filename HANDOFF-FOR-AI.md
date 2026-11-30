@@ -2,7 +2,7 @@
 
 Give this whole file to your AI (Claude, ChatGPT, Gemini, Codex) at the start of a session, then name the task you own from the team's to-do doc. If your AI can open the repository, it should read `AGENTS.md` first; this file adds the context that is not in the code.
 
-**Written:** 2026-11-30, 15:00 Madrid, by Claude for Francisco, who has handed the remaining work to the team.
+**Written:** 2026-11-30, 15:00 Madrid; **updated 15:20** after the live site was republished. By Claude for Francisco, who has handed the remaining work to the team.
 
 ## 1. What the project is
 
@@ -30,7 +30,7 @@ Give this whole file to your AI (Claude, ChatGPT, Gemini, Codex) at the start of
 |---|---|
 | Team repo (merge target) | https://github.com/MaximilianKremersIE/Rapid-Prototyping-with-AI, owner Maximilian, who approves PRs |
 | Latest work not yet merged | branch `feat/phase2-qa` on https://github.com/fmieiroieu2023-lab/Rapid-Prototyping-with-AI |
-| Live site | https://looka-home-design.lovable.app, built and published from **Lovable** (project "Home Base Madrid", IE University workspace). It does NOT run the repo code yet |
+| Live site | https://looka-home-design.lovable.app, built and published from **Lovable** (project "Home Base Madrid", IE University workspace, under Francisco's account). Since 30 Nov 15:05 it runs the reviewed code from this repo; the footer shows `v2026.11.30-final`. Deployed files match `prototype/src` except one line in `src/lib/maps.ts` (Lovable keeps the public Maps key as a fallback) |
 | Database | Lovable Cloud (Postgres with row-level security), managed from the Lovable project; not a Supabase account we own |
 | Rules for coding agents | `AGENTS.md` (repo root) |
 | Constitution | `specs/mission.md`, `specs/tech-stack.md` (stack, AI Fit Decision, run and undo), `specs/roadmap.md` (includes Current behaviour) |
@@ -39,11 +39,23 @@ Give this whole file to your AI (Claude, ChatGPT, Gemini, Codex) at the start of
 | Code | `prototype/` (TanStack Start + React 19 + Vite + Tailwind, Supabase client, Drizzle migrations in `prototype/drizzle/`) |
 | Matching logic | `prototype/src/lib/match.ts` (`passes()` filters, `matches()` ranks, `weightsFromRank()`) |
 | Tests and ground truth | `prototype/eval/`: `fixtures/listings.fixture.ts` (12 synthetic flats), `fixtures/profiles.fixture.ts` (4 profiles with hand labels), `*.test.ts` |
-| Security review | `prototype/security-review.md`; unapplied database fix in `prototype/db-hardening/` |
+| Security review | `prototype/security-review.md` (findings, fixes, export fidelity check); database fix in `prototype/db-hardening/` is **applied** to the live database |
 | Deployment notes | `prototype/DEPLOYMENT.md` |
 | Evidence | `evidence-log/`: decisions, user-feedback (empty), pricing-and-metrics, ai-usage-log, personas, assumptions, experiment-card |
 | Economics | `evidence-log/pricing-and-metrics.md`, `prototype/cost-benchmark.md` (method only, not measured) |
 | Course helper prompts | `downloads/ai-prompt-*.md`. Use `ai-prompt-build-loop.md` for any code change |
+
+
+## 2b. How the live site gets changed
+
+- The site's code lives in Lovable, which is not connected to GitHub. A change reaches the live site only if someone with access to Francisco's Lovable project applies it there and presses Publish. Lovable credits are spent per AI message.
+- Method used on 30 Nov, and the safe way to repeat it:
+  1. Make and test the change in this repo.
+  2. In Lovable, create a **draft** and paste the exact `git diff` with full hunks. Tell Lovable's agent to apply it exactly and run the type check.
+  3. Compare the files' SHA-256 hashes against the repo.
+  4. Accept the draft, then publish.
+- To change the live database, use Lovable's SQL editor (or the Lovable database connector), and record it in `prototype/security-review.md`.
+- If nobody can reach Lovable, the repo is still the graded build. Say in the presentation which version runs live (the footer label).
 
 ## 4. Commands
 
@@ -78,15 +90,24 @@ Owners are in the team's doc "LookaHome — What's left before the final hand-in
 | User testing round 1 (≥3 real IE international first-time renters) | `evidence-log/user-feedback.md` | Protocol and proposed threshold are already in the file. Record pseudonym, fit, task, threshold set before, observations, limitations |
 | Change from round 1, then retest (round 2) | the feature's `requirements.md` → test in `prototype/eval/` → code → `user-feedback.md` | The finding → change → retest chain is what earns 9–10 |
 | Confirm ground truth with a person | `prototype/eval/fixtures/profiles.fixture.ts`, both `specs/*/validation.md` | Label blind, set the threshold before running `npm test`, then record score + `git rev-parse --short HEAD`. Open disagreements: P1 (algorithm F10 vs label F09), P2 (F05 vs F11) |
-| Live build runs the `final` commit with a version label | Lovable (republish) or a deploy of `prototype/` (the build outputs Cloudflare Workers config) | Add a visible commit/version label. Update `prototype/DEPLOYMENT.md` and `specs/tech-stack.md` run and undo |
-| Rotate keys | Google Cloud (Maps key), Lovable secrets (`ADMIN_PASSCODE`, `DEMO_PREMIUM_CODE`) | Record the date in `evidence-log/decisions.md` row 6 |
-| Apply database hardening | Lovable SQL editor with `prototype/db-hardening/2026-11-30_security_caps.sql` | Needs a team member's approval. Record in `prototype/security-review.md` |
+| Rotate keys (owner: Francisco) | Google Cloud → Credentials (Maps key: restrict to the LookaHome domain), Lovable → project settings → Secrets (`ADMIN_PASSCODE`, `DEMO_PREMIUM_CODE`) | A person types new secrets, never an AI. Record the date in `evidence-log/decisions.md` row 6 |
 | Signed-in live tests and prompt-injection try | `prototype/security-review.md`, `specs/roadmap.md` Current behaviour | Use a test account, never real personal data |
 | Cost per successful task | `prototype/cost-benchmark.md` | 10 set questions, pass rule already written, cost = total spend ÷ passes |
 | Price floor, main metric and 3 guardrails | `evidence-log/pricing-and-metrics.md` | Label each as measured, target or hypothesis |
 | Experiment cards | `evidence-log/experiment-card.md` | Run reduced, or defer with reason and owner |
 | README submission links | `README.md` (section "Group Project II: submission map") | Repo, `final` tag, live build, presentation, backup. Check each signed out |
 | Professor's assumptions email | email, not repo | 5 untested assumptions drafted. Confirm A2 with the team before sending |
+| **Create the presentation deck** | anywhere (Slides, PowerPoint, Canva); link it from `README.md` tonight | Answer first, then Situation, Problem, Solution, Impact. Required economics slide: cost per successful task, price and price floor, fit evidence, one main metric plus three guardrails. Show the ground-truth score and one item it got wrong, one safe failure (no matches → relax hint), and one reviewed change. Good real example: the diff reviewer caught that charging after the AI reply let parallel requests bypass the free cap, fixed before commit. State honest limits. Use only facts from the repo; mark anything untested |
+| Rehearse | none | Demo on the live site, switching to the backup recording, and everyone answering questions outside their own area (final-project guide, section 4) |
+| If the version changes before the tag | `prototype/src/lib/version.ts`, then republish in Lovable | The footer label must match what is tagged `final` |
+
+## 6b. Done on 30 Nov (don't redo)
+
+- The database hardening is applied live: free view cap, AI and favourites caps enforced in the database, the keyword function is no longer callable by browsers, and saved answers have a size limit.
+- The reviewed code fixes are live, with the footer version label.
+- Export fidelity: every exported file was checked against Lovable by hash, and the 5 copy errors are fixed. Finding B10 was an export copy error, not a live bug.
+- The secrets scan of the git history is clean.
+- The three course helper prompts are in `downloads/`.
 
 ## 7. What not to touch
 
