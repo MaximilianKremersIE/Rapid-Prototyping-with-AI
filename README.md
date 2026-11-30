@@ -50,4 +50,4 @@ IE University, Rapid Prototyping with AI, Group Project I. International student
 | Deployment | [prototype/DEPLOYMENT.md](prototype/DEPLOYMENT.md): live on Lovable, not yet from this repo |
 | AI use | [evidence-log/ai-usage-log.md](evidence-log/ai-usage-log.md) |
 
-**Known gaps:** user testing not done; one labeller only; rooms question open; full app not yet in the repo; legal review not done; experiment Cards 1-3 not run.
+**Known gaps:** user testing not done; one labeller only; whole flats only, so persona 01 is served only where a flat fits their budget; full app not yet in the repo; legal review not done; experiment Cards 1-3 not run.

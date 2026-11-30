@@ -1,6 +1,6 @@
 # Deployment: run and undo
 
-**Honest status (2026-11-30).** The live site, https://looka-home-design.lovable.app, is built and published from **Lovable**, not from this repo. This repo holds the core logic, the server-side logic exported so far, the database migrations still to be exported, and the tests. The remaining UI, routes and language files are **not exported yet**, so a fresh clone runs the tests (`npm test`) but not the full app. Deploying from the repo is the goal in [roadmap.md](../specs/roadmap.md), not something that exists today. TODO (team): confirm whether the backend is Lovable Cloud or our own Supabase project; it decides where the repo version can be hosted.
+**Honest status (2026-11-30).** The live site, https://looka-home-design.lovable.app, is built and published from **Lovable**, not from this repo. This repo holds the full app code exported from Lovable, the database migrations and the tests. Since 2026-11-30 the full app code is in the repo and builds (`npm run build`); running it needs the environment values listed in `.env.example` and access to the Lovable Cloud database, so the repo version is not deployed separately. Deploying from the repo is the goal in [roadmap.md](../specs/roadmap.md), not something that exists today. The backend is Lovable Cloud (checked 2026-11-30), so hosting the repo version elsewhere would need a database the team owns.
 
 ## Run the tests (works today)
 
@@ -11,6 +11,8 @@ npm test
 ```
 
 Expected: 3 test files, 11 tests pass. Tests use synthetic fixtures and make no network calls.
+
+Type-check and build: `npx tsc --noEmit` (0 errors) and `npm run build`.
 
 ## Publish the live site (Lovable)
 

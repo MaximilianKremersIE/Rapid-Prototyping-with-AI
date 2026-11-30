@@ -32,6 +32,6 @@ Code under spec: `passes()`, `suggestRelax()`, `relaxCriteria` in `prototype/src
 
 C4 is in `prototype/eval/match.eval.test.ts`; C5-C7 are in `prototype/eval/filter.test.ts`, all passing (see [validation.md](validation.md)).
 
-## Open (TODO (team))
+## Scope note
 
-Persona 01's budget (about EUR 600-900) mostly means rooms; the current scope is whole flats only, so P1-P4 test flats. Decide: bring rooms back, or log a pivot ([decisions.md](../../evidence-log/decisions.md)).
+Whole flats only (rooms not brought back, decided 2026-11-30, [decisions.md](../../evidence-log/decisions.md) row 1b). P1-P4 test flats. Persona 01's budget mostly means rooms, so the empty-result path (C4, C5) is the experience many persona-01 students will see; user testing should check it.

@@ -17,7 +17,7 @@ Help an international student renting in Madrid for the first time end up with a
 
 [Persona 01, Deadline Panic Settler](../evidence-log/personas/ai-persona-01.md): budget about €600-900/month, basic-to-functional Spanish, starts late. Reason: 5 of 6 documented interviews. A pivot to [persona 02](../evidence-log/personas/ai-persona-02.md) (n=1) would need its own evidence and a logged decision, see [decisions.md](../evidence-log/decisions.md).
 
-**Known conflict:** the current prototype scope (whole flats only, budget EUR 500-4,000, shared rooms dropped) does not serve this persona's budget. Either shared rooms return, or the team logs a pivot. Until decided, the specs below treat room support as an open item, not as built.
+**Known limit (decided 2026-11-30):** shared rooms are not coming back; the product covers whole flats only (EUR 500-4,000). Persona 01's budget (about EUR 600-900) mostly buys rooms, so today the product serves them only where a whole flat fits that budget. See [decisions.md](../evidence-log/decisions.md) row 1b. User testing must check whether persona-01 students find any match.
 
 ## Scope for this build
 

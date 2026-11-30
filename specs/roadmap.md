@@ -17,4 +17,12 @@ aliases: [roadmap]
 
 Experiments ([experiment-card.md](../evidence-log/experiment-card.md)): Cards 1-3 not run. Next move and owner: TODO (team).
 
-**Export status (2026-11-30):** core logic and server-side agent/admin/account/arrival code are in `prototype/src/lib`; routes, UI, i18n, Supabase integration files and migrations are not yet.
+**Export status (2026-11-30):** the full app is in `prototype/` (exported from Lovable commit `588a306`). `tsc` passes with 0 errors, `vite build` succeeds, 11 tests pass. The live site is still published from Lovable.
+
+## Current behaviour (live site, checked 2026-11-30)
+
+- 10-step questionnaire (arrival date, campus, bedrooms, bathrooms, budget, neighbourhood feel, nearby places, amenities, commute, priorities) works for anonymous visitors; the budget step shows a live count of matching flats.
+- After the questionnaire, a visitor must create a profile to see matches (gate works).
+- Listing data sent before sign-in contains no street address, link, photo or description, and coordinates are rounded to 2 decimals (about 1 km), as designed.
+- Database holds 600 whole flats (EUR 500-4,000); 30 at EUR 500-950.
+- Not checked in this pass: signed-in flows (matches page, listing page, AI assistant, landlord helper, arrival project), because testing them needs a test account. TODO (team): run with a test account and record.

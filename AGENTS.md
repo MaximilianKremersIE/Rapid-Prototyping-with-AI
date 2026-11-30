@@ -44,8 +44,8 @@ npm install
 npm test        # ground-truth eval (vitest)
 ```
 
-The full app (routes, UI, Supabase) is not yet in the repo; only the core logic and eval run. See [specs/roadmap.md](specs/roadmap.md).
+Also: `npx tsc --noEmit` (must stay at 0 errors) and `npm run build`. The live site is still published from Lovable; see [prototype/DEPLOYMENT.md](prototype/DEPLOYMENT.md).
 
 ## Next task
 
-Task groups 1 and 2 are done (11 tests pass). Next: export the remaining app files into `prototype/` (see [specs/roadmap.md](specs/roadmap.md)), then review the two ranking label disagreements.
+Task groups 1 and 2 are done (11 tests pass). Next: review the two ranking label disagreements with the second labeller ([validation.md](specs/2026-11-29-ranking-and-commute/validation.md)).

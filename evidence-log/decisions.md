@@ -12,7 +12,7 @@ Drafted with Claude on 2026-11-29 and put to the team on a yes/no page. On 2026-
 | # | Decision | Status | Reason and evidence | Owner |
 |---|---|---|---|---|
 | 1 | Primary user is persona 01, Deadline Panic Settler | CONFIRMED 2026-11-30 | 5 of 6 documented interviews ([recruitment.md](recruitment.md)); persona 02 is n=1 | TODO (team) |
-| 1b | Resolve the scope conflict: flats-only EUR 500-4,000 excludes persona 01's budget | OPEN | Either bring rooms back or log a pivot with evidence | TODO (team) |
+| 1b | Shared rooms are **not** brought back: the product stays whole flats only (EUR 500-4,000) | CONFIRMED 2026-11-30 (Francisco, for the team) | Keeps the scope that is built and tested. **Consequence:** persona 01 (budget about EUR 600-900) is only served where a whole flat fits that budget, which is rare in central Madrid. This narrows who the product serves today; it must be stated as a limit in the presentation and checked in user testing (does a persona-01 student find any match?). A full pivot to persona 02 was not decided | Francisco |
 | 2 | Code lives in `prototype/`, copied from Lovable; secrets removed; merged by pull request with a teammate reviewing | CONFIRMED 2026-11-30 | Partial export on branch `feat/phase2-prototype`; hard-coded Maps key removed | Francisco |
 | 3 | Critical feature: profile to ranked shortlist with commute | CONFIRMED 2026-11-30 | Core flow; scorable against labels ([roadmap.md](../specs/roadmap.md)) | TODO (team) |
 | 4 | Agent setup: Claude Code lead, reviewer on each diff | CONFIRMED 2026-11-30 | See [tech-stack.md](../specs/tech-stack.md#agent-setup-how-this-repo-is-built) | TODO (team) |
