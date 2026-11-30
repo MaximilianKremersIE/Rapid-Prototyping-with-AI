@@ -2,6 +2,17 @@
 
 **How it was done.** Two independent read-only reviewer agents (Claude, separate contexts, not the agent that wrote the fixes) read the full exported code: one for security, one for correctness. A third agent applied the fixes; the lead agent wrote failing tests first for the matching bugs. Live checks were made in a browser against https://looka-home-design.lovable.app and read-only queries against the live database. **No penetration test by a human, and no load test, was done.**
 
+## Secrets in code and history (recorded check, 2026-11-30)
+
+Command, run from the repository root on all branches (56 commits):
+
+```
+git log --all -p | grep -nE "AIza[0-9A-Za-z_-]{30,}|sb_secret_[A-Za-z0-9]{10,}|eyJ[A-Za-z0-9_-]{30,}\.[A-Za-z0-9_-]{20,}|sk-[A-Za-z0-9]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY"
+git log --all --name-only --format= | grep -E "(^|/)\.env$|\.pem$|id_rsa"
+```
+
+Result: no matches, and no `.env` file has ever been committed. The one hard-coded key found in the Lovable code (a Google Maps browser key in `maps.ts`) was removed before the first commit; it is still live in Lovable and must be rotated (TODO (team)). Rerun these two commands on the `final` commit.
+
 ## Live checks (2026-11-30)
 
 | Check | Result |
