@@ -37,28 +37,19 @@ function AdminSync() {
     try {
       const st = await statusFn({ data: { pass: p } });
       setStatus(st);
-      try {
-        sessionStorage.setItem(KEY, p);
-      } catch {
-        /* ignore */
-      }
     } catch (e) {
       setStatus(null);
       setErr(e instanceof Error ? e.message : "Error");
     }
   };
 
+  // The passcode lives only in React state (asked again after a reload); drop any copy older versions stored.
   useEffect(() => {
     try {
-      const p = sessionStorage.getItem(KEY);
-      if (p) {
-        setPass(p);
-        void load(p);
-      }
+      sessionStorage.removeItem(KEY);
     } catch {
       /* ignore */
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const refresh = async () => {

@@ -56,16 +56,19 @@ export const redeemDemoCode = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d) => z.object({ code: z.string().trim().min(1).max(100) }).parse(d))
   .handler(async ({ data, context }) => {
-    const { safeEqual, assertNotLocked, recordFailure, logEvent } = await import("./secure.server");
+    const { safeEqual, assertNotLocked, recordFailure, logEvent, clientSubject } = await import("./secure.server");
     const expected = process.env["DEMO_PREMIUM_CODE"];
     if (!expected) return { ok: false as const, error: "unavailable" as const };
+    // Two limits: 5/hour per user, and 20/hour per client IP (looser, since campus Wi-Fi shares one IP).
+    const ipSubject = await clientSubject();
     try {
       await assertNotLocked("demo_code", context.userId, 5, 60);
+      await assertNotLocked("demo_code", ipSubject, 20, 60);
     } catch {
       return { ok: false as const, error: "locked" as const };
     }
     if (!safeEqual(data.code, expected)) {
-      await recordFailure("demo_code", context.userId);
+      await Promise.all([recordFailure("demo_code", context.userId), recordFailure("demo_code", ipSubject)]);
       return { ok: false as const, error: "wrong" as const };
     }
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");

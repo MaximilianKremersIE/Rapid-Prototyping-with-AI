@@ -53,9 +53,6 @@ function PricingPage() {
                         <Check size={15} className="mt-1 shrink-0" />
                         <span>
                           {f}
-                          {false && (
-                            <span className="ml-2 border border-background/40 px-1.5 py-0.5 text-[9px] uppercase tracking-[0.18em]">{p.soon}</span>
-                          )}
                         </span>
                       </li>
                     ))}

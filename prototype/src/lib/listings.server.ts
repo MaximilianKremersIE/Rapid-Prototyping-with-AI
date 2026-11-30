@@ -34,7 +34,7 @@ type Place = { name: string; walk_min: number; lat?: number; lng?: number } | nu
 type InsRow = { metro: Place; bus: Place; gym: Place; supermarket: Place; commute_tower_min: number | null; commute_molina_min: number | null; commute_done: boolean };
 type Base = { rows: Row[]; byPublic: Map<string, Row>; ins: Map<string, InsRow>; fair: Map<string, { fair?: Fair; flags: Flag[] }>; lastSync: string | null };
 
-let cache: { key: number; base: Base } | null = null;
+let cache: { key: string; base: Base } | null = null;
 
 async function admin() {
   return (await import("@/integrations/supabase/client.server")).supabaseAdmin;
@@ -42,8 +42,12 @@ async function admin() {
 
 export async function getBase(): Promise<Base> {
   const sb = await admin();
-  const { data: log } = await sb.from("sync_log").select("id").eq("success", true).order("id", { ascending: false }).limit(1).maybeSingle();
-  const key = log?.id ?? 0;
+  // Key = latest successful sync + latest insight write, so new listing_insights show up without a new sync (in every isolate).
+  const [{ data: log }, { data: lastIns }] = await Promise.all([
+    sb.from("sync_log").select("id").eq("success", true).order("id", { ascending: false }).limit(1).maybeSingle(),
+    sb.from("listing_insights").select("computed_at").order("computed_at", { ascending: false }).limit(1).maybeSingle(),
+  ]);
+  const key = `${log?.id ?? 0}|${lastIns?.computed_at ?? ""}`;
   if (cache && cache.key === key) return cache.base;
   const { data, error } = await sb
     .from("listings")

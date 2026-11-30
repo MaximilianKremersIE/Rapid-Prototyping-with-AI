@@ -166,7 +166,6 @@ export function PremiumModals() {
                       <Check size={14} className="mt-1 shrink-0" />
                       <span>
                         {f}
-                        {i >= 2 && <span className="ml-2 text-[10px] uppercase tracking-[0.16em] text-muted-foreground">{t.plans.soon}</span>}
                       </span>
                     </li>
                   ))}

@@ -17,4 +17,6 @@ aliases: []
 
 **Pass threshold (proposed):** 100% of `mustExclude` correct, because wrongly showing a home that breaks a must-have violates principle 3. Rerun after every change to `passes()`.
 
-**Not yet covered:** room listings; live data.
+**Review round, 2026-11-30:** an independent reviewer agent found that R6/R7 were not enforced for homes with no route or nothing nearby. Tests B4a-d were written first (2 failed), `passes()` was fixed, all pass (18/18 overall). Ground-truth overlaps unchanged (P1 2/3, P2 2/3, P3 3/3). Details: [security-review.md](../../prototype/security-review.md).
+
+**Not yet covered:** live data; signed-in UI.

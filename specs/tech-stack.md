@@ -41,6 +41,10 @@ Lead agent (Claude Code) writes code from `specs/*/plan.md`, test first, one rev
 - Listing text is untrusted input to any LLM feature: it must be treated as data, never as instructions.
 - Entitlements are decided server-side (see `AGENTS.md` architecture notes); free users never receive address, link or photo.
 
+## Security review
+
+Findings, fixes and what is still open: [prototype/security-review.md](../prototype/security-review.md) (2026-11-30, two independent reviewer agents plus live checks).
+
 ## Run and undo
 
 Full steps in [prototype/DEPLOYMENT.md](../prototype/DEPLOYMENT.md). In short: tests run with `cd prototype && npm install && npm test`; the live site is published from Lovable (Publish), and undone by restoring the last good version in Lovable's history and publishing again. The backend is Lovable Cloud (not a Supabase project we own), so the database is managed from Lovable.

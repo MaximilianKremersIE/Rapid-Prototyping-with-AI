@@ -240,7 +240,7 @@ function SearchPage() {
                       </motion.button>
                     ))}
                   </AnimatePresence>
-                  <button onClick={() => setC(defaultCriteria)} className="link-underline ml-2 text-[11px] text-muted-foreground hover:text-foreground">
+                  <button onClick={() => setC({ ...defaultCriteria, moveIn: c.moveIn, months: c.months, campus: c.campus })} className="link-underline ml-2 text-[11px] text-muted-foreground hover:text-foreground">
                     {s.clearAll}
                   </button>
                 </motion.div>

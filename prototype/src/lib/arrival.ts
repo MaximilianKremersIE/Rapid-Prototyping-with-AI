@@ -43,7 +43,7 @@ export function googleLink(t: Task) {
   const p = new URLSearchParams({ action: "TEMPLATE", text: t.title, dates: `${s}/${e}`, details: "LookaHome arrival project" });
   return `https://calendar.google.com/calendar/render?${p.toString()}`;
 }
-const esc = (s: string) => s.replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+const esc = (s: string) => s.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
 export function icsOf(tasks: Task[]) {
   const stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
   const ev = tasks

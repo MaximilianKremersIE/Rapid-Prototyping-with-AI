@@ -86,6 +86,8 @@ function ListingPage() {
   const answers = useStore((st) => st.answers);
   const [allowed, setAllowed] = useState<boolean | null>(null);
   const [gone, setGone] = useState<{ area: string; price: number } | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const v = useInsightsVersion();
 
   const openFn = useServerFn(openListing);
@@ -94,6 +96,7 @@ function ListingPage() {
     if (!accountReady) return;
     let live = true;
     setAllowed(null);
+    setFailed(false);
     openFn({ data: { id } })
       .then((r) => {
         if (!live) return;
@@ -107,13 +110,13 @@ function ListingPage() {
       })
       .catch((e) => {
         console.error("[LookaHome] openListing", e);
-        if (live) setAllowed(false);
+        if (live) setFailed(true);
       });
     return () => {
       live = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [accountReady, id, plan]);
+  }, [accountReady, id, plan, attempt]);
 
 
   const ins = l ? getInsights(l.id) : undefined;
@@ -123,6 +126,16 @@ function ListingPage() {
     return ranksOf(r).get(l.id) ?? null;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [l, answers, v, listings]);
+
+  if (failed)
+    return (
+      <section className="px-6 pb-28 pt-40 md:px-10">
+        <div className="mx-auto max-w-[1400px]">
+          <p className="text-sm text-muted-foreground">{s.openError}</p>
+          <button type="button" onClick={() => setAttempt((n) => n + 1)} className="btn-outline mt-6">{s.retry}</button>
+        </div>
+      </section>
+    );
 
   if ((!l && loading) || (allowed === null && (!l || l.entitled === false)))
     return (
@@ -196,7 +209,7 @@ function ListingPage() {
                   alt=""
                   className="max-h-[34vh] w-auto border border-border object-contain shadow-2xl"
                 />
-                {l.url && l.numPhotos ? (
+                {l.url?.startsWith("https://") && l.numPhotos ? (
                   <a href={l.url} target="_blank" rel="noopener noreferrer" className="link-underline text-xs text-muted-foreground hover:text-foreground">
                     {s.photosOn(l.numPhotos)}
                   </a>
@@ -244,7 +257,7 @@ function ListingPage() {
                   <HeartButton id={l.id} withLabel className="px-4" />
                   {l.entitled && <ContactLandlord listingId={l.id} url={l.url} />}
                   {l.entitled && <SecureHome listingId={l.id} />}
-                  {l.url && (
+                  {l.url?.startsWith("https://") && (
                     <a href={l.url} target="_blank" rel="noopener noreferrer" className="btn-outline inline-flex items-center gap-2">
                       {s.viewOn} <ArrowUpRight size={14} />
                     </a>

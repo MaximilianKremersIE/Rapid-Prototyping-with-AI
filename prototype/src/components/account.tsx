@@ -20,7 +20,12 @@ export const AUTH_PHOTO =
 
 /** Only same-origin paths are accepted as post-sign-in destinations. */
 export function safeRedirect(r: unknown): string {
-  return typeof r === "string" && r.startsWith("/") && !r.startsWith("//") ? r : "/search";
+  if (typeof r !== "string" || !r.startsWith("/") || r.startsWith("//") || r.includes("\\")) return "/search";
+  try {
+    return new URL(r, "https://x.invalid").origin === "https://x.invalid" ? r : "/search";
+  } catch {
+    return "/search";
+  }
 }
 
 export function AuthLayout({ title, sub, children }: { title: string; sub?: string; children: ReactNode }) {

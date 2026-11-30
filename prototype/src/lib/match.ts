@@ -69,10 +69,14 @@ export function passes(l: Listing, c: Criteria, ins: Insights | undefined) {
   if (c.maxCommute < MAX_COMMUTE) {
     const m = campusMinutes(ins, c.campus);
     if (m != null && m > c.maxCommute) return false;
+    // Commute computed but no route found to the chosen campus: it cannot meet a max commute.
+    // (Not computed yet, ins.commute undefined, stays in and is shown as pending.)
+    if (m == null && ins?.commute) return false;
   }
   for (const n of c.near) {
     const v = nearVal(ins, n);
-    if (v && v.walkMin > NEAR_LIMIT) return false;
+    // null = nothing of that kind within reach; undefined = not computed yet (kept).
+    if (v === null || (v && v.walkMin > NEAR_LIMIT)) return false;
   }
   return true;
 }
@@ -95,9 +99,15 @@ export type Weights = { price: number; commute: number; area: number; space: num
 export const defaultWeights: Weights = { price: 0.3, commute: 0.35, area: 0.15, space: 0.2 };
 const RANK_W = [0.4, 0.3, 0.2, 0.1];
 export function weightsFromRank(rank: (keyof Weights)[] | undefined): Weights {
-  if (!rank || rank.length < 4) return defaultWeights;
+  if (!rank || rank.length === 0) return defaultWeights;
+  const keys: (keyof Weights)[] = ["price", "commute", "area", "space"];
+  const ranked = [...new Set(rank)].filter((k) => keys.includes(k)).slice(0, 4);
   const w = { price: 0, commute: 0, area: 0, space: 0 };
-  rank.forEach((k, i) => (w[k] = RANK_W[i] ?? 0));
+  ranked.forEach((k, i) => (w[k] = RANK_W[i] ?? 0));
+  // Priorities the student did not rank share what is left equally, so ranking 1-3 still counts.
+  const rest = keys.filter((k) => !ranked.includes(k));
+  const left = 1 - ranked.reduce((a, k) => a + w[k], 0);
+  rest.forEach((k) => (w[k] = left / rest.length));
   return w;
 }
 

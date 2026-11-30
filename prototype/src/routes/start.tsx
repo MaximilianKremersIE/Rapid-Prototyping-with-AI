@@ -16,7 +16,7 @@ import { getInsights } from "@/lib/maps";
 import { ListingPhoto } from "@/components/search/ListingPhoto";
 import { useAcc } from "@/components/account";
 import { Link } from "@tanstack/react-router";
-import { actions, getState, useHydratedStore, type Answers, type Priority } from "@/lib/store";
+import { actions, getState, useHydratedStore, useStore, type Answers, type Priority } from "@/lib/store";
 import type { Amenity, Near } from "@/lib/match";
 import { cn } from "@/lib/utils";
 import { FILTER_FEATURES } from "@/lib/features";
@@ -87,15 +87,24 @@ function StartPage() {
   const [dir, setDir] = useState(1);
   const [finding, setFinding] = useState(false);
   const loaded = useRef(false);
+  const touched = useRef(false); // the student already edited an answer: never overwrite it with the saved copy
+  const authReady = useStore((st) => st.authReady);
+  const signedIn = useStore((st) => !!st.user);
+  const accountReady = useStore((st) => st.accountReady);
 
   useEffect(() => {
-    if (!hydrated || loaded.current) return;
+    // Signed in: wait until the account's saved answers have loaded before seeding once.
+    if (!hydrated || !authReady || (signedIn && !accountReady) || loaded.current) return;
     loaded.current = true;
     const saved = getState().answers;
-    if (saved) setA({ ...defaultAnswers, ...saved });
-  }, [hydrated]);
+    if (saved && !touched.current) setA({ ...defaultAnswers, ...saved });
+  }, [hydrated, authReady, signedIn, accountReady]);
 
-  const up = (p: Partial<Answers>) =>
+  const up = (p: Partial<Answers>) => {
+    touched.current = true;
+    return upInner(p);
+  };
+  const upInner = (p: Partial<Answers>) =>
     setA((prev) => {
       const next = { ...prev, ...p };
       actions.setAnswers({ ...next, done: getState().answers?.done ?? false });

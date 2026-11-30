@@ -185,7 +185,7 @@ export function ContactLandlord({ listingId, url, className }: { listingId: stri
                 <button type="button" className="btn-outline" onClick={() => navigator.clipboard.writeText(es).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500); })}>
                   {copied ? c.copied : c.copy}
                 </button>
-                {url && <a href={url} target="_blank" rel="noopener noreferrer" className="btn-outline inline-flex items-center gap-2">{c.open} <ArrowUpRight size={14} /></a>}
+                {url?.startsWith("https://") && <a href={url} target="_blank" rel="noopener noreferrer" className="btn-outline inline-flex items-center gap-2">{c.open} <ArrowUpRight size={14} /></a>}
                 {cur.status === "drafted" && <button type="button" className="btn-solid" onClick={() => upd({ status: "sent" })}>{c.markSent}</button>}
                 <button type="button" className="link-underline text-xs text-muted-foreground" disabled={!!busy} onClick={draft}>{busy === "draft" ? c.drafting : c.redraft}</button>
               </div>

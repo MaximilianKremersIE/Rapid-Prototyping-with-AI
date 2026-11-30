@@ -43,11 +43,14 @@ IE University, Rapid Prototyping with AI, Group Project I. International student
 | Constitution | [specs/mission.md](specs/mission.md), [specs/tech-stack.md](specs/tech-stack.md), [specs/roadmap.md](specs/roadmap.md) |
 | Feature specs | [profile to matches](specs/2026-11-29-profile-to-matches/requirements.md), [ranking and commute](specs/2026-11-29-ranking-and-commute/requirements.md) |
 | Agent setup | [AGENTS.md](AGENTS.md), [agents/persona-agent.md](agents/persona-agent.md), [briefs/](briefs/) |
-| Code and tests | [prototype/](prototype/README.md) (partial export; 11 tests pass) |
+| Code and tests | [prototype/](prototype/README.md): full app exported from Lovable; 18 tests pass; `tsc` 0 errors; builds |
+| Security and code review | [prototype/security-review.md](prototype/security-review.md) |
+| Pricing and metrics | [evidence-log/pricing-and-metrics.md](evidence-log/pricing-and-metrics.md) (all untested) |
+| Cost per successful task | [prototype/cost-benchmark.md](prototype/cost-benchmark.md): method only, not measured |
 | Validation against ground truth | [first-labeller results](specs/2026-11-29-ranking-and-commute/validation.md); second labeller pending |
 | Decisions | [evidence-log/decisions.md](evidence-log/decisions.md) |
 | User testing | [evidence-log/user-feedback.md](evidence-log/user-feedback.md): **no session recorded yet** |
 | Deployment | [prototype/DEPLOYMENT.md](prototype/DEPLOYMENT.md): live on Lovable, not yet from this repo |
 | AI use | [evidence-log/ai-usage-log.md](evidence-log/ai-usage-log.md) |
 
-**Known gaps:** user testing not done; one labeller only; whole flats only, so persona 01 is served only where a flat fits their budget; full app not yet in the repo; legal review not done; experiment Cards 1-3 not run.
+**Known gaps:** user testing not done; one labeller only; whole flats only, so persona 01 is served only where a flat fits their budget; database hardening written but not applied to the live site; fixes in the repo not yet published to the live site (Lovable); cost per task not measured; legal review not done; experiment Cards 1-3 not run.

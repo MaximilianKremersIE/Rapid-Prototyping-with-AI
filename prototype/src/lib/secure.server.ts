@@ -6,6 +6,16 @@ export function safeEqual(a: string, b: string) {
   return timingSafeEqual(h(a), h(b)) && a.length === b.length;
 }
 
+/** Per-client limiter subject: SHA-256 (hex, first 32 chars) of the caller's IP, never the raw IP. */
+export async function clientSubject() {
+  const { getRequest } = await import("@tanstack/react-start/server");
+  const h = getRequest()?.headers;
+  // Only cf-connecting-ip: Cloudflare sets it and clients cannot forge it. x-forwarded-for is
+  // client-controlled, so it is not used. Salted so the stored value cannot be reversed to an IP.
+  const ip = h?.get("cf-connecting-ip") ?? "unknown";
+  return createHash("sha256").update("lookahome-lock:" + ip).digest("hex").slice(0, 32);
+}
+
 async function admin() {
   return (await import("@/integrations/supabase/client.server")).supabaseAdmin;
 }

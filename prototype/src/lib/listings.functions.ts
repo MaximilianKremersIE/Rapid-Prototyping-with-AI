@@ -85,6 +85,11 @@ export const openListing = createServerFn({ method: "POST" })
       }
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
       const { error } = await supabaseAdmin.from("listing_views").insert({ user_id: context.userId, property_code: code });
+      // The database also enforces the free cap (e.g. a race between two tabs): same answer as the cap path above.
+      if (error && (error.code === "23514" || error.message.includes("cap"))) {
+        await logEvent("view_cap_hit", context.userId, { id: data.id });
+        return { locked: true as const, notFound: false as const, listing: null, viewsUsed: ent.views.size, gone: null };
+      }
       if (error && !error.message.includes("duplicate")) throw new Error("Could not record view.");
       ent.views.add(code);
     }

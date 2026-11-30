@@ -90,7 +90,7 @@ export function CriteriaPanel({
     <div>
       <div className="mb-6 flex items-center justify-between">
         <p className="font-serif text-xl text-foreground">{s.filters}</p>
-        <button onClick={() => set(defaultCriteria)} className="link-underline text-xs text-muted-foreground hover:text-foreground">
+        <button onClick={() => set({ ...defaultCriteria, moveIn: c.moveIn, months: c.months, campus: c.campus })} className="link-underline text-xs text-muted-foreground hover:text-foreground">
           {s.reset}
         </button>
       </div>
