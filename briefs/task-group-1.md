@@ -1,4 +1,4 @@
-# Task group 1: tests for sub-feature 1 (cases C5, C6, C7)
+# Task group 1 (DONE 2026-11-30, 3/3 pass): tests for sub-feature 1 (cases C5, C6, C7)
 
 **Spec:** [specs/2026-11-29-profile-to-matches/requirements.md](../specs/2026-11-29-profile-to-matches/requirements.md)
 **Code:** `prototype/src/lib/match.ts`

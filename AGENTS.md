@@ -48,4 +48,4 @@ The full app (routes, UI, Supabase) is not yet in the repo; only the core logic 
 
 ## Next task
 
-[briefs/task-group-1.md](briefs/task-group-1.md): add the missing tests for sub-feature 1 (cases C5, C6, C7).
+Task groups 1 and 2 are done (11 tests pass). Next: export the remaining app files into `prototype/` (see [specs/roadmap.md](specs/roadmap.md)), then review the two ranking label disagreements.

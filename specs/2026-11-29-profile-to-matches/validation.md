@@ -11,8 +11,10 @@ aliases: []
 
 **Run:** `cd prototype && npm install && npm test`
 
-**Result, 2026-11-29:** 4/4 pass. Every `mustExclude` home was excluded in P1-P3; P4 returned an empty list without error.
+**Result, 2026-11-30 (task group 1):** `prototype/eval/filter.test.ts` adds C5, C6 and C7; all 3 pass, as do the 4 original tests (7/7). The tests were written from the requirements before running.
+
+**Earlier result, 2026-11-29:** 4/4 pass. Every `mustExclude` home was excluded in P1-P3; P4 returned an empty list without error.
 
 **Pass threshold (proposed):** 100% of `mustExclude` correct, because wrongly showing a home that breaks a must-have violates principle 3. Rerun after every change to `passes()`.
 
-**Not yet covered:** C5, C6, C7; room listings; live data.
+**Not yet covered:** room listings; live data.

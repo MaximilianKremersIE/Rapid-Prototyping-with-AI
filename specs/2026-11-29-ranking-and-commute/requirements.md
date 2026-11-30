@@ -29,4 +29,4 @@ Code under spec: `matches()`, `campusMinutes()`, `weightsFromRank()`, `ranksOf()
 | K5 | priorities ranked price first | cheapest passing home outranks the closest one when the price gap is large |
 | K6 determinism | run twice | identical order |
 
-K1-K2 are in `prototype/eval/match.eval.test.ts`; K3-K6 are TODO (team).
+K1-K2 are in `prototype/eval/match.eval.test.ts`; K3-K6 are in `prototype/eval/ranking.test.ts`, all passing.

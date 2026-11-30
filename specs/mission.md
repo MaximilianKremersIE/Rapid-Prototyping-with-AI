@@ -7,13 +7,13 @@ aliases: [constitution, mission]
 
 # Mission
 
-**Status:** v0.1, 2026-11-29. Drafted with Claude; every statement is a proposal until a team member confirms it. Labels as in [assumptions.md](../evidence-log/assumptions.md#evidence-status-labels).
+**Status:** v0.1, 2026-11-29; decisions confirmed 2026-11-30 ([decisions.md](../evidence-log/decisions.md)). Drafted with Claude. Labels as in [assumptions.md](../evidence-log/assumptions.md#evidence-status-labels).
 
 ## What LookaHome is for
 
 Help an international student renting in Madrid for the first time end up with a home that meets their must-haves, found early enough to sign before arrival, instead of panic-settling near the deadline ([jtbd.md](../evidence-log/jtbd.md), [opportunity.md](../evidence-log/opportunity.md#pain-point)). Status: working hypothesis; REPORTED by 5 students, source verification pending ([recruitment.md](../evidence-log/recruitment.md#source-check)).
 
-## Primary user (working decision, TODO (team): confirm)
+## Primary user (confirmed by the team, 2026-11-30)
 
 [Persona 01, Deadline Panic Settler](../evidence-log/personas/ai-persona-01.md): budget about €600-900/month, basic-to-functional Spanish, starts late. Reason: 5 of 6 documented interviews. A pivot to [persona 02](../evidence-log/personas/ai-persona-02.md) (n=1) would need its own evidence and a logged decision, see [decisions.md](../evidence-log/decisions.md).
 

@@ -30,7 +30,7 @@ Code under spec: `passes()`, `suggestRelax()`, `relaxCriteria` in `prototype/src
 | C6 boundary | price exactly at the budget edge | included |
 | C7 pending commute | home with no commute data, maxCommute 30 | included, marked pending |
 
-C4 is wired in `prototype/eval/match.eval.test.ts`. C5-C7 are TODO (team): add tests (see [validation.md](validation.md)).
+C4 is in `prototype/eval/match.eval.test.ts`; C5-C7 are in `prototype/eval/filter.test.ts`, all passing (see [validation.md](validation.md)).
 
 ## Open (TODO (team))
 
