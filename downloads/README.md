@@ -18,3 +18,8 @@ Course helper prompts, copied from the course page. Each one sets the format of 
 | [ai-prompt-job-to-be-done.md](ai-prompt-job-to-be-done.md) | [jtbd.md](../evidence-log/jtbd.md) |
 | [ai-prompt-persona-builder.md](ai-prompt-persona-builder.md) | [personas/](../evidence-log/personas/) |
 | [ai-prompt-ERRC.md](ai-prompt-ERRC.md) | [ERRC.md](../evidence-log/ERRC.md), [opportunity-v02.md](../evidence-log/opportunity-v02.md) |
+| [ai-prompt-constitution.md](ai-prompt-constitution.md) | [specs/mission.md](../specs/mission.md), [tech-stack.md](../specs/tech-stack.md), [roadmap.md](../specs/roadmap.md) |
+| [ai-prompt-feature-spec.md](ai-prompt-feature-spec.md) | `specs/YYYY-MM-DD-<feature>/` (requirements, plan, validation) |
+| [ai-prompt-build-loop.md](ai-prompt-build-loop.md) | `briefs/`, `prototype/` (test-first build loop) |
+
+The last three were downloaded from the course deck on 2026-11-30; each matches the deck's embedded file byte for byte (SHA-256 checked).

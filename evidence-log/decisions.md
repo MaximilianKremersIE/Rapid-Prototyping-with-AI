@@ -12,7 +12,7 @@ Drafted with Claude on 2026-11-29 and put to the team on a yes/no page. On 2026-
 | # | Decision | Status | Reason and evidence | Owner |
 |---|---|---|---|---|
 | 1 | Primary user is persona 01, Deadline Panic Settler | CONFIRMED 2026-11-30 | 5 of 6 documented interviews ([recruitment.md](recruitment.md)); persona 02 is n=1 | TODO (team) |
-| 1b | Resolve the scope conflict: flats-only EUR 500-4,000 excludes persona 01's budget | OPEN | Either bring rooms back or log a pivot with evidence | TODO (team) |
+| 1b | Shared rooms are **not** brought back: the product stays whole flats only (EUR 500-4,000) | CONFIRMED 2026-11-30 (Francisco, for the team) | Keeps the scope that is built and tested. **Consequence:** persona 01 (budget about EUR 600-900) is only served where a whole flat fits that budget, which is rare in central Madrid. This narrows who the product serves today; it must be stated as a limit in the presentation and checked in user testing (does a persona-01 student find any match?). A full pivot to persona 02 was not decided | Francisco |
 | 2 | Code lives in `prototype/`, copied from Lovable; secrets removed; merged by pull request with a teammate reviewing | CONFIRMED 2026-11-30 | Partial export on branch `feat/phase2-prototype`; hard-coded Maps key removed | Francisco |
 | 3 | Critical feature: profile to ranked shortlist with commute | CONFIRMED 2026-11-30 | Core flow; scorable against labels ([roadmap.md](../specs/roadmap.md)) | TODO (team) |
 | 4 | Agent setup: Claude Code lead, reviewer on each diff | CONFIRMED 2026-11-30 | See [tech-stack.md](../specs/tech-stack.md#agent-setup-how-this-repo-is-built) | TODO (team) |
@@ -20,3 +20,4 @@ Drafted with Claude on 2026-11-29 and put to the team on a yes/no page. On 2026-
 | 6 | Rotate the exposed keys (Google Maps key from the old code, admin passcode, demo code) before the final tag | CONFIRMED 2026-11-30; DONE? TODO (team): record date | Secrets were in the Lovable project and chat | Francisco |
 | 7 | Run user testing with at least 3 IE international students who fit persona 01 | CONFIRMED 2026-11-30; no session recorded yet | Largest repo grading line; never invent sessions ([user-feedback.md](user-feedback.md)) | TODO (team): who brings students |
 | 8 | A second person labels the ground-truth set independently | CONFIRMED 2026-11-30; not done yet | One labeller so far ([validation.md](../specs/2026-11-29-ranking-and-commute/validation.md)) | TODO (team): name |
+| 9 | Apply the database hardening and publish the reviewed code fixes to the live site | DONE 2026-11-30 (Francisco approved; done by Claude through the Lovable connector) | Security review findings S1, S4, S5, S8, S13 and the code fixes ([security-review.md](../prototype/security-review.md)) | Francisco |

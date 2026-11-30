@@ -53,8 +53,6 @@ export const agentAddTasks = createServerFn({ method: "POST" })
     }
     const { data: p } = await supabaseAdmin.from("arrival_projects").select("id,arrival_date").eq("user_id", uid).maybeSingle();
     if (!p) return { ok: false as const, capped: false, added: 0 };
-    const { error: ue } = await supabaseAdmin.rpc("bump_agent_usage", { _user: uid, _day: u.today });
-    if (ue) throw new Error("Could not record usage.");
     const today = todayISO();
     let tasks: { title: string; section: string; due_date: string | null }[] = [];
     try {
@@ -81,6 +79,12 @@ At most 5 tasks. Only tasks the student asked for. Pick a sensible date if they 
       section: (SECTIONS as readonly string[]).includes(t.section) ? t.section : "other",
       due_date: t.due_date,
     }));
+    // Only a successful, non-empty result uses up a question; charge before saving and fail closed.
+    const { error: ue } = await supabaseAdmin.rpc("bump_agent_usage", { _user: uid, _day: u.today });
+    if (ue) {
+      console.error("[arrival] usage", ue.message);
+      return { ok: false as const, capped: ue.code === "23514", added: 0 };
+    }
     const { error } = await supabaseAdmin.from("arrival_tasks").insert(rows);
     if (error) throw new Error("Could not add tasks.");
     await logEvent("agent_question", uid, { kind: "arrival_tasks", n: rows.length });

@@ -11,7 +11,7 @@ Code under spec: `matches()`, `campusMinutes()`, `weightsFromRank()`, `ranksOf()
 
 ## Requirements
 
-- R1. Passing homes are ranked by a weighted mix of price (cheaper than the top of the budget), commute, walking time to metro/gym/supermarket, and size per euro. Default weights: 0.30 / 0.35 / 0.15 / 0.20. The student may rank their priorities (weights 0.4/0.3/0.2/0.1).
+- R1. Passing homes are ranked by a weighted mix of price (cheaper than the top of the budget), commute, walking time to metro/gym/supermarket, and size per euro. Default weights: 0.30 / 0.35 / 0.15 / 0.20. The student may rank their priorities (weights 0.4/0.3/0.2/0.1). **Amended 2026-11-30 (finding B5):** if the student ranks only 1-3 priorities, the ranked ones get 0.4/0.3/0.2 in order and the unranked ones share the rest equally (before, a partial ranking was ignored).
 - R2. The student sees a rank number (1 = best), not a percentage (team decision, Oct 2026).
 - R3. Each result carries at most two reasons, chosen by how much that factor distinguishes the home from the others.
 - R4. Missing data is neutral (0.5), never best or worst.
