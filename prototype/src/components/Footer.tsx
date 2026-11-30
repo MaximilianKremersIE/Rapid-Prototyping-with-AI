@@ -3,6 +3,7 @@ import { useI18n } from "@/i18n/LanguageProvider";
 import { SwitchToFreeButton } from "@/components/premium";
 import { useAcc } from "@/components/account";
 import { useStore } from "@/lib/store";
+import { APP_VERSION } from "@/lib/version";
 
 export function Footer() {
   const { t } = useI18n();
@@ -38,6 +39,7 @@ export function Footer() {
 <SwitchToFreeButton />
             )}
             <span>{t.footer.rights}</span>
+            <span data-testid="app-version">v{APP_VERSION}</span>
           </p>
         </div>
       </div>
