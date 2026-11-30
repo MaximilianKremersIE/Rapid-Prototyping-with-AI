@@ -16,3 +16,5 @@ aliases: [roadmap]
 | 3 (optional) | Agent explains the match or drafts first message | not specified | Exists in app, no spec or tests in repo |
 
 Experiments ([experiment-card.md](../evidence-log/experiment-card.md)): Cards 1-3 not run. Next move and owner: TODO (team).
+
+**Export status (2026-11-30):** core logic and server-side agent/admin/account/arrival code are in `prototype/src/lib`; routes, UI, i18n, Supabase integration files and migrations are not yet.
