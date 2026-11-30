@@ -47,7 +47,7 @@ IE University, Rapid Prototyping with AI, Group Project I. International student
 | Constitution | [specs/mission.md](specs/mission.md), [specs/tech-stack.md](specs/tech-stack.md), [specs/roadmap.md](specs/roadmap.md) |
 | Feature specs | [profile to matches](specs/2026-11-29-profile-to-matches/requirements.md), [ranking and commute](specs/2026-11-29-ranking-and-commute/requirements.md) |
 | Agent setup | [AGENTS.md](AGENTS.md), [agents/persona-agent.md](agents/persona-agent.md), [briefs/](briefs/) |
-| Code and tests | [Full app](prototype/) · 18/18 fixture tests passed, TypeScript reported zero errors and the production build succeeded at `5673857` on 30 Nov. [Run instructions](prototype/DEPLOYMENT.md#run-the-tests-works-today) |
+| Code and tests | [Full app](prototype/) · 18/18 fixture tests passed, TypeScript reported zero errors and the production build succeeded at `5673857` on 30 Nov; 23/23 on branch `feat/p1-feedback` on 1 Dec. [Run instructions](prototype/DEPLOYMENT.md#run-the-tests-works-today) |
 | Security and code review | [prototype/security-review.md](prototype/security-review.md) |
 | Pricing and metrics | [€14 price hypothesis, price-floor calculation, main metric and three guardrails](evidence-log/pricing-and-metrics.md) |
 | Cost per successful task | [Ten fixed questions, reviewer key and billing sheet](prototype/cost-benchmark.md) · cost remains unmeasured |

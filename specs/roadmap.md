@@ -12,7 +12,7 @@ aliases: [roadmap]
 | # | Sub-feature | Spec | Status (2026-11-29) |
 |---|---|---|---|
 | 1 | Profile to hard-requirement filter | [specs/2026-11-29-profile-to-matches/](2026-11-29-profile-to-matches/) | Code exists (`passes()`); 7 tests passing (C1-C7) |
-| 2 | Ranking, reasons and commute scoring | [specs/2026-11-29-ranking-and-commute/](2026-11-29-ranking-and-commute/) | Code exists (`matches()`); 11 tests passing (K1-K6, C1-C7) |
+| 2 | Ranking, reasons and commute scoring | [specs/2026-11-29-ranking-and-commute/](2026-11-29-ranking-and-commute/) | Code exists (`matches()`); K1-K6 and U1-U3/N1-N2 passing (23 tests in the repo on 2026-12-01) |
 | 3 (optional) | Agent explains the match or drafts first message | not specified | Exists in app, no spec or tests in repo |
 
 Cards 1–3 are unrun. The [experiment cards](../evidence-log/experiment-card.md) give proposed deferrals, owner roles and conditions for restarting. Named owners need team confirmation.
