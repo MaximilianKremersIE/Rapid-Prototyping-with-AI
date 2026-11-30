@@ -60,6 +60,12 @@ Dates are Europe/Madrid. Each row says how we know it happened:
 
 ## How we use AI
 
+### Hand-in preparation, 30 Nov 2026
+
+| Tool and task | Output and check | Human review |
+|---|---|---|
+| Codex and read-only review · student sessions and independent labels | Prepared the two-round protocol and the blind worksheet for four profiles and twelve synthetic flats. Checked worksheet fields against fixtures. Review found three missing first-pass exclusion labels and clarified how partial shortlists are scored. Logged the earlier baseline again at app commit `5673857`: 18/18 fixture tests, no TypeScript errors, production build successful. | TODO (team): confirm thresholds, run the sessions, supply independent dated labels and reconcile disagreements. |
+
 - AI output is a proposal until a team member confirms it in the file, with the date.
 - Interview quotes, user feedback and test results come from people, never from AI. Persona content is a thinking aid, not evidence ([recruitment.md](recruitment.md#source-check)).
 - Web research by AI carries a source link and an access date.
