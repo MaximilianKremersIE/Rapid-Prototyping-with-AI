@@ -518,6 +518,7 @@ export type Database = {
           plan: string
           plan_source: string | null
           plan_ticks: Json
+          premium_until: string | null
           preferred_language: string
           privacy_ack_at: string | null
           privacy_version: string | null
@@ -540,6 +541,7 @@ export type Database = {
           plan?: string
           plan_source?: string | null
           plan_ticks?: Json
+          premium_until?: string | null
           preferred_language?: string
           privacy_ack_at?: string | null
           privacy_version?: string | null
@@ -562,6 +564,7 @@ export type Database = {
           plan?: string
           plan_source?: string | null
           plan_ticks?: Json
+          premium_until?: string | null
           preferred_language?: string
           privacy_ack_at?: string | null
           privacy_version?: string | null

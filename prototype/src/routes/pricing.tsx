@@ -10,7 +10,7 @@ export const Route = createFileRoute("/pricing")({
   head: () => ({
     meta: [
       { title: "Pricing — LookaHome" },
-      { name: "description", content: "Start free with LookaHome. Premium (€14/month) adds unlimited home views, favourites and an AI home assistant." },
+      { name: "description", content: "Start free with LookaHome. Premium (€14 once, for 90 days) adds unlimited home views, favourites and an AI home assistant." },
       { property: "og:title", content: "Pricing — LookaHome" },
       { property: "og:description", content: "Start free. Upgrade to Premium when you're ready to decide on your Madrid home." },
       { property: "og:type", content: "website" },

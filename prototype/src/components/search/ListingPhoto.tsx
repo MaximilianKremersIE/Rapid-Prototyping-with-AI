@@ -1,16 +1,22 @@
 import { useState } from "react";
-import { illustrativePhoto, type Listing } from "@/data/listings";
-import { largerPhoto } from "@/lib/listings-source";
+import type { Listing } from "@/data/listings";
+import { photoSrc } from "@/lib/photo";
 import { cn } from "@/lib/utils";
 
 /**
  * Real idealista photo. Tries a larger rendition first; if the image is still
  * low-resolution it's shown framed on a dark matte (never stretched beyond 1.5×).
- * Offline-fallback listings (no thumbnail) keep the labelled illustrative photo.
+ * Homes without a real photo (locked on the free plan) show a plain panel, never a stand-in photo.
  */
 export function ListingPhoto({ l, className, imgClassName, illustrativeLabel }: { l: Listing; className?: string; imgClassName?: string; illustrativeLabel: string }) {
-  const [src, setSrc] = useState(l.thumbnail ? largerPhoto(l.thumbnail) : illustrativePhoto(l.id));
+  const [src, setSrc] = useState(photoSrc(l));
   const [natural, setNatural] = useState<number | null>(null);
+  if (!src)
+    return (
+      <div className={cn("relative flex items-center justify-center overflow-hidden bg-card", className)}>
+        <span className="px-6 text-center text-[11px] tracking-wider text-muted-foreground">{illustrativeLabel}</span>
+      </div>
+    );
   const framed = !!l.thumbnail && natural !== null && natural < 600;
 
   return (
@@ -34,11 +40,6 @@ export function ListingPhoto({ l, className, imgClassName, illustrativeLabel }: 
           )}
         />
       </div>
-      {!l.thumbnail && (
-        <span className="absolute left-3 top-3 bg-background/70 px-2 py-1 text-[10px] tracking-wider text-muted-foreground backdrop-blur">
-          {illustrativeLabel}
-        </span>
-      )}
     </div>
   );
 }

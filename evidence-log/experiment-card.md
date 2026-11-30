@@ -13,6 +13,16 @@ Each card follows the course's six fields (Hypothesis, Method, Metric, Threshold
 
 Decision vocabulary: **persevere** = continue; **narrow** or **pivot** = change (narrow keeps the idea but cuts scope; pivot changes the value proposition); **stop** = stop.
 
+## Status for the 30 November hand-in
+
+The repository contains no completed run for these three cards. The proposals below preserve the original methods and thresholds for a team decision. Each owner is a suggested role. TODO (team): name the person taking each card and date the decision.
+
+| Card | Proposed disposition and reason | Proposed owner | What would start the test |
+|---|---|---|---|
+| 1 · Supply audit | Defer the two-week audit. It needs availability replies across sources. The existing price-band inventory count measures neither unique cross-source supply nor confirmed dates. | Supply research lead | Agree the coverage threshold, select interview-linked briefs compatible with the whole-flat scope and approve the enquiry process. Log deduplicated properties, contacted listings and unknown availability. |
+| 2 · Concierge pilot | Defer until students searching for a real lease can enrol and be followed through signing. A same-day shortlist test can measure relevance but cannot establish a signing date. | Student research lead | Confirm Card 1's disposition, enrol consenting students, record original must-haves and arrival dates, then collect signing confirmations. |
+| 3 · Landlord response | Defer until students consent to actual enquiries and a full 48-hour response window is available. The graded prototype drafts messages for students to send. | Landlord outreach lead | Confirm the enquiry sample and threshold, record each student's consent and send time, then observe each enquiry for 48 hours before scoring. |
+
 ---
 
 ## Card 1: Supply audit

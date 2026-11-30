@@ -15,10 +15,11 @@ const goneOf = (r: GoneRow): GoneListing => ({
 async function entitlement(userId: string) {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const [{ data: prof }, { data: views }] = await Promise.all([
-    supabaseAdmin.from("profiles").select("plan").eq("user_id", userId).maybeSingle(),
+    supabaseAdmin.from("profiles").select("plan, premium_until").eq("user_id", userId).maybeSingle(),
     supabaseAdmin.from("listing_views").select("property_code").eq("user_id", userId),
   ]);
-  return { premium: prof?.plan === "premium", views: new Set((views ?? []).map((v) => v.property_code)) };
+  const { premiumActive } = await import("./plan");
+  return { premium: premiumActive(prof), views: new Set((views ?? []).map((v) => v.property_code)) };
 }
 
 /** Card data for every active listing; full data only for homes the user is entitled to. */

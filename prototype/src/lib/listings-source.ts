@@ -109,6 +109,4 @@ export function formatSyncDate(iso: string, lang: "en" | "es") {
 }
 
 /** idealista thumbnails are ~150px; try the larger detail rendition of the same image. */
-export function largerPhoto(url: string) {
-  return url.replace(/\/blur\/[^/]+\//, "/blur/WEB_DETAIL-L-L/");
-}
+export { largerPhoto } from "./photo";

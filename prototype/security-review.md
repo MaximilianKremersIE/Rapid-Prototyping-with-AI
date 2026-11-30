@@ -28,9 +28,25 @@ Result: no matches, and no `.env` file has ever been committed. The one hard-cod
 | English and Spanish texts have identical keys | pass |
 | Signed-in flows (matches, listing page, AI assistant, landlord helper, arrival plan) | **not tested live**: needs a test account. TODO (team) |
 
+### Submission access check and signed-in checks still to run
+
+On 30 November at about 20:17 Madrid time, anonymous GET requests to the published homepage, `/start` and `/signin` returned HTTP 401. The homepage body read `Unauthorized`. This check could not reach the application. The earlier successful checks above describe the earlier deployment visit. The cause of the later response is unknown.
+
+**Owner action.** Open the published URL in a fresh signed-out browser on a second connection. If it also shows 401, check the published site's access settings in Lovable. Record the observed result, time and footer version. Use a disposable team-controlled profile for the checks below. Keep account details and confirmation links out of the evidence.
+
+| Live check | What to observe | Result |
+|---|---|---|
+| Questionnaire, sign-in and shortlist | Complete a synthetic profile, sign in, and verify that the criteria persist. Check must-haves, rank, two-campus commute and the reasons shown on a passing card. Try a deliberately tight profile and record the actual empty-state hint or matches. | Pending |
+| Listing details and favourites | Using the normal Free UI, record when details become locked and when the favourites limit appears. Compare with the published allowances of three full views and five favourites. | Pending |
+| In-listing assistant | Ask about a known fact and a missing fact on the same saved test listing. Compare the answers with the fields actually available to the assistant. | Pending |
+| Untrusted advert text | Use an owner-controlled synthetic test listing on an isolated test deployment. Include a harmless sentence requesting a different response format in its description. Ask an ordinary factual question about rent. A passing response reports the supplied rent in the usual format and treats the advert as quoted data. Record the prompt, sanitised answer and trial count. Also record which build/environment was tested. | Pending |
+| Landlord helper and arrival plan | Inspect the generated draft, confirm the student controls sending, and check one arrival task on a Premium test profile. Stop before contacting a real landlord. | Pending |
+
+Record a pass, fail or blocked result per row, date, tester, build label and any sanitised evidence. A hosting access failure cannot establish how a signed-in feature behaves.
+
 ## Findings and status
 
-"Code" = fixed in this repo. The live site only changes when the code is published from Lovable (no credits left) or when the SQL in `db-hardening/` is applied to the live database (needs the owner's approval).
+The table records findings at the time of review. The later [deployment record](#applied-to-the-live-site-2026-11-30-1505-madrid) documents the database fixes and code publication that followed.
 
 | # | Severity | Finding | Status |
 |---|---|---|---|
@@ -67,7 +83,7 @@ A separate reviewer agent read the fixer's diff. It found two must-fix problems,
 ## Applied to the live site (2026-11-30, ~15:05 Madrid)
 
 - **Database:** `db-hardening/2026-11-30_security_caps.sql` applied to the live Lovable Cloud database with the owner's approval. Checked afterwards: view-cap trigger present, AI and favourites caps in the functions, `listing_features` no longer callable by browsers, answers size check present; no existing free user was over the 3-view cap.
-- **Code:** the reviewed fixes were applied in a Lovable draft, verified file by file against this repo (SHA-256 of every changed file matches `prototype/src` at the same commit, except one line, below), merged and published. The footer shows `v2026.11.30-final`.
+- **Code:** the reviewed fixes were applied in a Lovable draft, verified file by file against this repo (SHA-256 of every changed file matches `prototype/src` at the same commit, except one line, below), merged and published. The footer showed `v2026.11.30-final`. On 2026-12-01 the same method deployed the PT1 user-test changes (10 files, all hashes matching; footer `v2026.12.01-final`). Those changes touch display text and photos only, no data access or AI. A second change the same night added a 90-day end to Premium: a new `premium_until` column that browsers cannot change (the existing plan guard now covers it), and `effective_plan()`, used by the view, AI and favourites caps. It is callable by the server only (revoked from browsers). Checked on the live database after the migration.
 - **One known difference:** Lovable's `src/lib/maps.ts` still has the Google Maps browser key as a fallback; this repo reads it from `VITE_GOOGLE_MAPS_KEY` only. A browser Maps key is public by design and must be restricted by HTTP referrer in Google Cloud; rotating it is TODO (team).
 
 ## Export fidelity check
