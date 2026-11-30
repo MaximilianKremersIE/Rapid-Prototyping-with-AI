@@ -1,0 +1,22 @@
+---
+name: decisions
+description: Log of team decisions for Phase 2 (primary user, code location, critical feature, agent setup); each row says who decided and on what evidence
+sources: [../specs/mission.md, ../specs/tech-stack.md, personas/ai-persona-01.md]
+aliases: [decision log]
+---
+
+# Decisions
+
+Drafted with Claude on 2026-11-29 and put to the team on a yes/no page. On 2026-11-30 Francisco reported that no team member objected to any of the eight decisions, so the rows below are marked CONFIRMED. Individual votes were not recorded in the repo; the rooms question (1b) was not answered explicitly, so it stays OPEN.
+
+| # | Decision | Status | Reason and evidence | Owner |
+|---|---|---|---|---|
+| 1 | Primary user is persona 01, Deadline Panic Settler | CONFIRMED 2026-11-30 | 5 of 6 documented interviews ([recruitment.md](recruitment.md)); persona 02 is n=1 | TODO (team) |
+| 1b | Resolve the scope conflict: flats-only EUR 500-4,000 excludes persona 01's budget | OPEN | Either bring rooms back or log a pivot with evidence | TODO (team) |
+| 2 | Code lives in `prototype/`, copied from Lovable; secrets removed; merged by pull request with a teammate reviewing | CONFIRMED 2026-11-30 | Partial export on branch `feat/phase2-prototype`; hard-coded Maps key removed | Francisco |
+| 3 | Critical feature: profile to ranked shortlist with commute | CONFIRMED 2026-11-30 | Core flow; scorable against labels ([roadmap.md](../specs/roadmap.md)) | TODO (team) |
+| 4 | Agent setup: Claude Code lead, reviewer on each diff | CONFIRMED 2026-11-30 | See [tech-stack.md](../specs/tech-stack.md#agent-setup-how-this-repo-is-built) | TODO (team) |
+| 5 | idealista official API replaced scraping | REPORTED by Francisco | Access obtained (free tier); partly answers the legal assumption about listing access, but terms for storing and showing data are still unchecked ([assumptions.md](assumptions.md)) | Francisco |
+| 6 | Rotate the exposed keys (Google Maps key from the old code, admin passcode, demo code) before the final tag | CONFIRMED 2026-11-30; DONE? TODO (team): record date | Secrets were in the Lovable project and chat | Francisco |
+| 7 | Run user testing with at least 3 IE international students who fit persona 01 | CONFIRMED 2026-11-30; no session recorded yet | Largest repo grading line; never invent sessions ([user-feedback.md](user-feedback.md)) | TODO (team): who brings students |
+| 8 | A second person labels the ground-truth set independently | CONFIRMED 2026-11-30; not done yet | One labeller so far ([validation.md](../specs/2026-11-29-ranking-and-commute/validation.md)) | TODO (team): name |
