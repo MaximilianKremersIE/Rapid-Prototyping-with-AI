@@ -1,6 +1,6 @@
 # Deployment: run and undo
 
-**Update 2026-12-01, 00:17:** the live site runs branch `feat/p1-feedback` (Lovable commit `0b5c447`) and the footer shows `v2026.12.01-final` (checked signed out on /pricing). All 10 changed files were verified by SHA-256 against `prototype/src` before the draft was accepted. To undo, restore Lovable commit `db80230` (the 30 Nov version) from the project history and republish.
+**Update 2026-12-01, 00:45:** the live site runs Lovable commit `3c7df56` (90-day Premium, with database migration 0011 applied first and checked; 10 changed files verified by SHA-256). Earlier the same night, 00:17: branch `feat/p1-feedback` (Lovable commit `0b5c447`) and the footer shows `v2026.12.01-final` (checked signed out on /pricing). All 10 changed files were verified by SHA-256 against `prototype/src` before the draft was accepted. To undo the code, restore an earlier Lovable commit (`0b5c447`, or `db80230` for the 30 Nov version) and republish. Migration 0011 can stay: with `premium_until` empty, the database treats Premium exactly as before.
 
 **Update 2026-11-30, 15:05:** the live site now runs the reviewed code from this repo (verified file by file; one difference in `maps.ts`, see `security-review.md`) and shows `v2026.11.30-final` in the footer. It is still built and published from Lovable, not from GitHub.
 
@@ -28,7 +28,7 @@ Type-check and build with `npx tsc --noEmit` and `npm run build`. For a build-on
 
 1. In Lovable open the project's version history and restore the last version that worked, then Publish again.
 2. For a database or admin-data change, the Lovable Cloud project owner should identify the affected records and verify a recovery point before restoring them with the project's database tools. Record the change and recovery in the security review.
-3. Keep the [38-second recording](../supporting/demo-backup.mp4) or the [interactive offline demo](../supporting/demo-backup.html) on the presenting computer. Both show synthetic fixture results and the budget relaxation. Confirm the live deployment separately using the [access checks](security-review.md#submission-access-check-and-signed-in-checks-still-to-run).
+3. Keep the [38-second recording](backup/demo-backup.mp4) or the [interactive offline demo](backup/demo-backup.html) on the presenting computer. Both show synthetic fixture results and the budget relaxation. Confirm the live deployment separately using the [access checks](security-review.md#submission-access-check-and-signed-in-checks-still-to-run).
 
 ## Secrets
 

@@ -1,10 +1,5 @@
--- Premium lasts 90 days from unlocking (decision 13, 2026-12-01). Apply BEFORE publishing the code
--- that reads premium_until. Every statement is idempotent. premium_until NULL = unlocked before
--- this change, treated as no expiry, so existing demo accounts keep working.
-
 ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS premium_until timestamptz;
 
--- Browsers cannot change premium_until either (same rule as plan and plan_source).
 CREATE OR REPLACE FUNCTION public.guard_profile_plan()
 RETURNS trigger LANGUAGE plpgsql SET search_path = public AS $$
 BEGIN
@@ -21,7 +16,6 @@ BEGIN
   RETURN NEW;
 END $$;
 
--- Effective plan: 'premium' only while premium_until is empty or in the future.
 CREATE OR REPLACE FUNCTION public.effective_plan(_user uuid) RETURNS text
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
   SELECT CASE WHEN plan = 'premium' AND (premium_until IS NULL OR premium_until > now())
@@ -30,7 +24,6 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
 $$;
 REVOKE ALL ON FUNCTION public.effective_plan(uuid) FROM PUBLIC, anon, authenticated;
 
--- The three caps from 2026-11-30_security_caps.sql, now using the effective plan.
 CREATE OR REPLACE FUNCTION public.enforce_view_cap() RETURNS trigger
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
 DECLARE n int; p text;

@@ -15,12 +15,12 @@ Give this whole file to your AI (Claude, ChatGPT, Gemini, Codex) at the start of
 - **Scope decisions:**
   - whole flats only, €500–4,000 (shared rooms are not coming back)
   - free tier: 3 full home views, 5 favourites, 3 AI questions
-  - Premium is €14 **one-time per search** (changed from a monthly subscription on 1 Dec, decision 10), untested, and nobody can pay: a demo code unlocks it
+  - Premium is €14, **one payment for 90 days** (changed from a monthly subscription on 1 Dec, decisions 10 and 13), untested, and nobody can pay: a demo code unlocks it
 - **Primary persona:** persona 01, the "Deadline Panic Settler" (budget about €600–900, starts late). Known limit: only 30 of 600 flats cost under €950, so most of them see few matches. Say so honestly.
 
 ## 2. Deadlines
 
-- **Final tag:** tag the merged commit `final` and push it by **Mon 30 Nov 2026, 23:59 Madrid**.
+- **Final tag:** due Mon 30 Nov 2026, 23:59 Madrid. Done on 1 Dec: `final` tags the merged `main` commit that the live site runs.
 - **Demo days:** Tue 1 Dec and Thu 3 Dec.
 - **Official checklist:** the professor's `final-project-guide.md`, downloadable from the course deck at https://phidesigner.github.io/rapid-prototyping-with-ai. Its download buttons are inside the slides.
 
@@ -29,8 +29,8 @@ Give this whole file to your AI (Claude, ChatGPT, Gemini, Codex) at the start of
 | What | Where |
 |---|---|
 | Team repo (merge target) | https://github.com/MaximilianKremersIE/Rapid-Prototyping-with-AI, owner Maximilian, who approves PRs |
-| Latest work not yet merged | branch `feat/p1-feedback` on https://github.com/fmieiroieu2023-lab/Rapid-Prototyping-with-AI (built on Maximilian's `codex/course-submission`) |
-| Live site | https://looka-home-design.lovable.app, built and published from **Lovable** (project "Home Base Madrid", IE University workspace, under Francisco's account). Since 1 Dec 00:17 it runs branch `feat/p1-feedback` (Lovable commit `0b5c447`); the footer shows `v2026.12.01-final`. Deployed files match `prototype/src` except one line in `src/lib/maps.ts` (Lovable keeps the public Maps key as a fallback) |
+| Submitted version | `main`, tag `final` (includes Maximilian's `codex/course-submission` and the 1 Dec changes) |
+| Live site | https://looka-home-design.lovable.app, built and published from **Lovable** (project "Home Base Madrid", IE University workspace, under Francisco's account). Since 1 Dec it runs the code tagged `final` (Lovable commit `3c7df56`); the footer shows `v2026.12.01-final`. Deployed files match `prototype/src` except one line in `src/lib/maps.ts` (Lovable keeps the public Maps key as a fallback) |
 | Database | Lovable Cloud (Postgres with row-level security), managed from the Lovable project; not a Supabase account we own |
 | Rules for coding agents | `AGENTS.md` (repo root) |
 | Constitution | `specs/mission.md`, `specs/tech-stack.md` (stack, AI Fit Decision, run and undo), `specs/roadmap.md` (includes Current behaviour) |
@@ -62,7 +62,7 @@ Give this whole file to your AI (Claude, ChatGPT, Gemini, Codex) at the start of
 ```
 cd prototype
 npm install
-npm test              # 23 tests, synthetic data, no network
+npm test              # 26 tests, synthetic data, no network
 npx tsc --noEmit      # must stay at 0 errors
 npm run build         # needs VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY set (any value works for a build check)
 ```
@@ -103,7 +103,7 @@ Owners are in the team's doc "LookaHome — What's left before the final hand-in
 
 ## 6b. Done on 30 Nov and 1 Dec (don't redo)
 
-- 1 Dec: PT1 changes deployed and verified by hash (utilities line, no stock photos, one-time Premium, footer `v2026.12.01-final`). Docs, specs and deck slide 7 updated.
+- 1 Dec: PT1 changes deployed and verified by hash (utilities line, no stock photos, Premium one payment for 90 days, enforced in app and database, footer `v2026.12.01-final`). Everything merged into `main` and tagged `final`. Docs, specs and deck slide 7 updated.
 
 - The database hardening is applied live: free view cap, AI and favourites caps enforced in the database, the keyword function is no longer callable by browsers, and saved answers have a size limit.
 - The reviewed code fixes are live, with the footer version label.
@@ -115,7 +115,7 @@ Owners are in the team's doc "LookaHome — What's left before the final hand-in
 
 - Do not change scoring weights or filters without a requirement change and a test.
 - Do not edit `prototype/src/components/ui/` (generated shadcn components).
-- Do not edit `drizzle/migrations/`; put database changes in `prototype/db-hardening/`.
+- Do not edit existing files in `drizzle/migrations/`. Lovable writes new migrations there (0011 on 1 Dec); mirror them here unchanged. One-off fixes applied outside Lovable go in `prototype/db-hardening/`.
 - Do not reword evidence files to make results look better. Keep negative results visible.
 
 ## 8. Suggested first message to your AI
