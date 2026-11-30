@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowUpRight, Bus, Check, CircleHelp, Dumbbell, ShoppingBasket, TrainFront } from "lucide-react";
-import { illustrativePhoto } from "@/data/listings";
+import { costOf } from "@/lib/cost";
 import { useServerFn } from "@tanstack/react-start";
 import { formatSyncDate, getListings, largerPhoto, mergeListing, useListings } from "@/lib/listings-source";
 import { openListing } from "@/lib/listings.functions";
@@ -28,7 +28,7 @@ export const Route = createFileRoute("/_authenticated/listing/$id")({
     const desc = l
       ? `€${l.price}/month in ${l.area}, Madrid. Step-by-step commute to both IE University campuses and what's around the home.`
       : "Detailed pages for each Madrid home, with commute times to both IE University campuses.";
-    const img = l?.thumbnail ?? (l ? illustrativePhoto(l.id) : undefined);
+    const img = l?.thumbnail;
     return {
       meta: [
         { title },
@@ -218,19 +218,9 @@ function ListingPage() {
             </div>
           </>
         ) : (
-          <>
-            <motion.img
-              src={illustrativePhoto(l.id).replace("w=900", "w=2000")}
-              alt=""
-              initial={{ scale: 1.08 }}
-              animate={{ scale: 1 }}
-              transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-            <span className="absolute left-6 top-28 bg-background/70 px-2 py-1 text-[10px] tracking-wider text-muted-foreground backdrop-blur md:left-10">
-              {s.illustrative}
-            </span>
-          </>
+          <div className="absolute inset-0 bg-card">
+            <span className="absolute left-6 top-28 px-2 py-1 text-[10px] tracking-wider text-muted-foreground md:left-10">{s.illustrative}</span>
+          </div>
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 px-6 pb-12 md:px-10">
@@ -252,6 +242,10 @@ function ListingPage() {
                 <p className="font-serif text-5xl text-foreground">
                   €{l.price.toLocaleString("en")}
                   <span className="font-sans text-sm text-muted-foreground">{s.perMonth}</span>
+                </p>
+                <p className="text-xs text-muted-foreground md:text-right">
+                  {costOf(l).utilities === "included" ? s.utilIncluded : s.utilUnknown}
+                  {costOf(l).totalKnown ? null : <><br />{s.totalUnknown}</>}
                 </p>
                 <div className="flex flex-wrap items-center gap-3">
                   <HeartButton id={l.id} withLabel className="px-4" />

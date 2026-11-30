@@ -1,3 +1,4 @@
+import { costOf } from "@/lib/cost";
 import { Link } from "@tanstack/react-router";
 import { FairBadge, ScamMarker } from "@/components/account";
 import { motion, useReducedMotion } from "framer-motion";
@@ -157,6 +158,7 @@ export const ResultCard = forwardRef<HTMLDivElement, Props>(function ResultCard(
 
         <div className="px-5 pb-5">
           <p className="mt-2 text-xs text-muted-foreground">{describeListing(l, s)}</p>
+          <p className="mt-1 text-xs text-muted-foreground">{costOf(l).utilities === "included" ? s.utilIncluded : `${s.utilUnknown} · ${s.totalUnknown}`}</p>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <span className="inline-block border border-border px-2 py-0.5 text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
               {s.feel[l.feel]}
