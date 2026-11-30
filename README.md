@@ -41,19 +41,32 @@ IE University, Rapid Prototyping with AI, Group Project I. International student
 
 | What | Where |
 |---|---|
+| Team repository | [Rapid-Prototyping-with-AI](https://github.com/MaximilianKremersIE/Rapid-Prototyping-with-AI) · opened signed out on 30 Nov |
+| Submission tag | [`final` on GitHub](https://github.com/MaximilianKremersIE/Rapid-Prototyping-with-AI/tree/final) · pending human-approved merge and release checks. The signed-out URL returned 404 during preparation. |
+| Deployed build | [Open LookaHome](https://looka-home-design.lovable.app/) · anonymous homepage, questionnaire and sign-in requests returned 401 during the evening check. Lovable owner to verify access. [Check details](prototype/security-review.md#submission-access-check-and-signed-in-checks-still-to-run) |
 | Constitution | [specs/mission.md](specs/mission.md), [specs/tech-stack.md](specs/tech-stack.md), [specs/roadmap.md](specs/roadmap.md) |
 | Feature specs | [profile to matches](specs/2026-11-29-profile-to-matches/requirements.md), [ranking and commute](specs/2026-11-29-ranking-and-commute/requirements.md) |
 | Agent setup | [AGENTS.md](AGENTS.md), [agents/persona-agent.md](agents/persona-agent.md), [briefs/](briefs/) |
-| Code and tests | [prototype/](prototype/README.md): full app exported from Lovable; 18 tests pass; `tsc` 0 errors; builds |
+| Code and tests | [Full app](prototype/) · 18/18 fixture tests passed, TypeScript reported zero errors and the production build succeeded at `5673857` on 30 Nov. [Run instructions](prototype/DEPLOYMENT.md#run-the-tests-works-today) |
 | Security and code review | [prototype/security-review.md](prototype/security-review.md) |
-| Pricing and metrics | [evidence-log/pricing-and-metrics.md](evidence-log/pricing-and-metrics.md) (all untested) |
-| Cost per successful task | [prototype/cost-benchmark.md](prototype/cost-benchmark.md): method only, not measured |
+| Pricing and metrics | [€14 price hypothesis, price-floor calculation, main metric and three guardrails](evidence-log/pricing-and-metrics.md) |
+| Cost per successful task | [Ten fixed questions, reviewer key and billing sheet](prototype/cost-benchmark.md) · cost remains unmeasured |
 | Validation against ground truth | [first-labeller results](specs/2026-11-29-ranking-and-commute/validation.md); second labeller pending |
 | Decisions | [evidence-log/decisions.md](evidence-log/decisions.md) |
 | User testing | [evidence-log/user-feedback.md](evidence-log/user-feedback.md): **no session recorded yet** |
-| Deployment | [prototype/DEPLOYMENT.md](prototype/DEPLOYMENT.md): live site https://looka-home-design.lovable.app runs the reviewed code (footer `v2026.11.30-final`), published from Lovable |
-| Presentation | TODO (team): link the deck here |
-| Backup demo | TODO (team): link the recording here |
+| Deployment | [Run, publish and undo](prototype/DEPLOYMENT.md) · footer `v2026.11.30-final` was recorded on the afternoon of 30 Nov. Verify it again before release. |
+| Presentation | [Group Presentation II · download the PowerPoint](supporting/LookaHome-Group-Presentation-II.pptx) |
+| Backup demo | [38-second MP4 recording](supporting/demo-backup.mp4) · [Interactive version · download and open locally](supporting/demo-backup.html). Both show a condensed questionnaire and real matching outputs on twelve synthetic flats. |
 | AI use | [evidence-log/ai-usage-log.md](evidence-log/ai-usage-log.md) |
 
 **Known gaps:** user testing not done; one labeller only; whole flats only, so persona 01 is served only where a flat fits their budget; cost per task not measured; legal review not done; experiment Cards 1-3 not run.
+
+### Team checklist for hand-in and rehearsal
+
+- **Lovable owner / Francisco.** Check public access from a signed-out browser and complete the [test-account checks](prototype/security-review.md#submission-access-check-and-signed-in-checks-still-to-run). Rotate and restrict the Maps key and replace both Lovable codes. Record the date in [decision 6](evidence-log/decisions.md) after verification.
+- **Research moderator and a second labeller.** Agree the proposed targets before seeing responses. Run [round 1 with at least three eligible students](evidence-log/user-feedback.md), trace one real finding to a requirement and a test, then retest the change. Give the independent reviewer only the [blind worksheet](prototype/eval/fixtures/blind-review.txt). Preserve their dated answers before comparing the two shortlists.
+- **Economics and experiments.** Have the billing owner run the [ten cases](prototype/cost-benchmark.md) and a reviewer score them. Record actual spend and passes. Confirm the price-floor inputs, metric targets and named owners for the [three experiment cards](evidence-log/experiment-card.md). Update the deck if evidence arrives.
+- **Team lead.** Confirm A2 against the team's assumptions email and send the agreed draft to the professor. Keep that correspondence outside the repo.
+- **Maximilian / reviewer.** Review and merge the hand-in PR. Verify the app source and recorded Lovable build match, including the documented Maps configuration difference. If the app changes, republish and verify its version. Run the fixture evaluation on the merged commit, retain the score and SHA, check the history for secrets, then tag that verified commit `final` and push the tag by **30 Nov, 23:59 Madrid**. Open the five submission links above from a fresh signed-out session.
+
+**Rehearsal.** Open the build, deck and downloaded backup before the slot. One presenter uses a synthetic profile to show the shortlist, two campus commutes and one reason for a match. A teammate interrupts with “What did the ranking miss?” and opens the [two disputed cases](specs/2026-11-29-ranking-and-commute/validation.md). Switch presenters for the empty-result case and its single relaxation. Practise losing connectivity mid-demo and continuing in the labelled offline walkthrough. Rotate who answers questions about inventory coverage, the price floor and the [reviewed AI allowance change](prototype/security-review.md#review-of-the-fixes-second-round). Close with the decision the next real-user round will inform. [Professor’s checklist and question bank](https://phidesigner.github.io/rapid-prototyping-with-ai/media/socratic_ai/final-project-guide.md)

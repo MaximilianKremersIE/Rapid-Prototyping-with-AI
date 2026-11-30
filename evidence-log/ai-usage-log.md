@@ -66,6 +66,9 @@ Dates are Europe/Madrid. Each row says how we know it happened:
 |---|---|---|
 | Codex and read-only review · student sessions and independent labels | Prepared the two-round protocol and the blind worksheet for four profiles and twelve synthetic flats. Checked worksheet fields against fixtures. Review found three missing first-pass exclusion labels and clarified how partial shortlists are scored. Logged the earlier baseline again at app commit `5673857`: 18/18 fixture tests, no TypeScript errors, production build successful. | TODO (team): confirm thresholds, run the sessions, supply independent dated labels and reconcile disagreements. |
 | Codex · economics and experiments | Wrote ten fixed benchmark questions, checked the answer key against three synthetic listings and reviewed the model settings. Defined the break-even calculation, one pilot outcome and three guardrails. Proposed owners and restart conditions for the three unrun experiment cards. | TODO (team): run and score the benchmark, verify attributable billing, agree targets and name experiment owners. |
+| Codex · presentation, backup and submission | Prepared eight slides with speaker notes, a local walkthrough from the actual matching functions and a 38-second recording of that walkthrough on synthetic flats. Inspected slide renders, exercised seven navigation transitions offline and decoded the recording. Checked the public submission URLs, documented the later HTTP 401 on the deployed build, and prepared an unsent assumptions-email draft outside the repo. | TODO (team): verify public access and signed-in behaviour, confirm email assumption A2, approve the merge and rehearse. |
+
+### Project practice
 
 - AI output is a proposal until a team member confirms it in the file, with the date.
 - Interview quotes, user feedback and test results come from people, never from AI. Persona content is a thinking aid, not evidence ([recruitment.md](recruitment.md#source-check)).

@@ -15,9 +15,9 @@ aliases: [roadmap]
 | 2 | Ranking, reasons and commute scoring | [specs/2026-11-29-ranking-and-commute/](2026-11-29-ranking-and-commute/) | Code exists (`matches()`); 11 tests passing (K1-K6, C1-C7) |
 | 3 (optional) | Agent explains the match or drafts first message | not specified | Exists in app, no spec or tests in repo |
 
-Experiments ([experiment-card.md](../evidence-log/experiment-card.md)): Cards 1-3 not run. Next move and owner: TODO (team).
+Cards 1–3 are unrun. The [experiment cards](../evidence-log/experiment-card.md) give proposed deferrals, owner roles and conditions for restarting. Named owners need team confirmation.
 
-**Export status (2026-11-30):** the full app is in `prototype/` (exported from Lovable commit `588a306`). `tsc` passes with 0 errors, `vite build` succeeds, 11 tests pass. The live site is still published from Lovable.
+**Export status (2026-11-30).** The full app is in `prototype/` (exported from Lovable commit `588a306`). At team-repo commit `5673857`, all 18 tests passed, TypeScript reported zero errors and the production build succeeded. Lovable publishes the live site.
 
 ## Current behaviour (live site, checked 2026-11-30)
 
@@ -26,3 +26,5 @@ Experiments ([experiment-card.md](../evidence-log/experiment-card.md)): Cards 1-
 - Listing data sent before sign-in contains no street address, link, photo or description, and coordinates are rounded to 2 decimals (about 1 km), as designed.
 - Database holds 600 whole flats (EUR 500-4,000); 30 at EUR 500-950.
 - Not checked in this pass: signed-in flows (matches page, listing page, AI assistant, landlord helper, arrival project), because testing them needs a test account. TODO (team): run with a test account and record.
+
+**Later submission check, 30 Nov at about 20:17 Madrid.** The published homepage, questionnaire and sign-in URL returned HTTP 401 to anonymous requests from the checking environment. A fresh-browser check by the Lovable owner and the signed-in flow checks are pending. Record the observed footer, test profile and results against the [live-check matrix](../prototype/security-review.md#submission-access-check-and-signed-in-checks-still-to-run).
