@@ -27,7 +27,7 @@ IE University, Rapid Prototyping with AI, Group Project I. International student
 | [briefs/](briefs/) | One work order per task group |
 | [specs/](specs/mission.md) | Constitution (mission, tech stack, roadmap) and feature specs |
 | [evidence-log/decisions.md](evidence-log/decisions.md) | Phase 2 decisions, marked PROPOSED until confirmed |
-| [evidence-log/user-feedback.md](evidence-log/user-feedback.md) | User testing protocol; no session recorded yet |
+| [evidence-log/user-feedback.md](evidence-log/user-feedback.md) | User testing protocol; Round 1 has 1 of 3 sessions (participant P1, 30 Nov) and the change it led to |
 | [prototype/README.md](prototype/README.md) | Prototype v0 link (Lovable) and PDF export (TODO: team) |
 | [supporting/verification.md](supporting/verification.md) | What "verified" means, verification levels, scam red flags, tests |
 | [supporting/market/competitors.md](supporting/market/competitors.md) | Sourced competitor table: portals, booking platforms, residences, IE housing services, AI assistants |
@@ -53,8 +53,8 @@ IE University, Rapid Prototyping with AI, Group Project I. International student
 | Cost per successful task | [Ten fixed questions, reviewer key and billing sheet](prototype/cost-benchmark.md) · cost remains unmeasured |
 | Validation against ground truth | [first-labeller results](specs/2026-11-29-ranking-and-commute/validation.md); second labeller pending |
 | Decisions | [evidence-log/decisions.md](evidence-log/decisions.md) |
-| User testing | [evidence-log/user-feedback.md](evidence-log/user-feedback.md): **no session recorded yet** |
-| Deployment | [Run, publish and undo](prototype/DEPLOYMENT.md) · footer `v2026.11.30-final` was recorded on the afternoon of 30 Nov. Verify it again before release. |
+| User testing | [evidence-log/user-feedback.md](evidence-log/user-feedback.md): Round 1, **1 of 3 sessions** (P1, 30 Nov). Change made and live (utilities line, no stock photos); Round 2 retest not run |
+| Deployment | [Run, publish and undo](prototype/DEPLOYMENT.md) · footer `v2026.12.01-final` checked on the live site on 1 Dec, 00:20. Verify it again before release. |
 | Presentation | [Group Presentation II · download the PowerPoint](supporting/LookaHome-Group-Presentation-II.pptx) |
 | Backup demo | [38-second MP4 recording](supporting/demo-backup.mp4) · [Interactive version · download and open locally](supporting/demo-backup.html). Both show a condensed questionnaire and real matching outputs on twelve synthetic flats. |
 | AI use | [evidence-log/ai-usage-log.md](evidence-log/ai-usage-log.md) |

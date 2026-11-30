@@ -1,5 +1,7 @@
 # Deployment: run and undo
 
+**Update 2026-12-01, 00:17:** the live site runs branch `feat/p1-feedback` (Lovable commit `0b5c447`) and the footer shows `v2026.12.01-final` (checked signed out on /pricing). All 10 changed files were verified by SHA-256 against `prototype/src` before the draft was accepted. To undo, restore Lovable commit `db80230` (the 30 Nov version) from the project history and republish.
+
 **Update 2026-11-30, 15:05:** the live site now runs the reviewed code from this repo (verified file by file; one difference in `maps.ts`, see `security-review.md`) and shows `v2026.11.30-final` in the footer. It is still built and published from Lovable, not from GitHub.
 
 **Earlier status (2026-11-30).** The live site, https://looka-home-design.lovable.app, is built and published from **Lovable**, not from this repo. This repo holds the full app code exported from Lovable, the database migrations and the tests. Since 2026-11-30 the full app code is in the repo and builds (`npm run build`); running it needs the environment values listed in `.env.example` and access to the Lovable Cloud database, so the repo version is not deployed separately. Deploying from the repo is the goal in [roadmap.md](../specs/roadmap.md), not something that exists today. The backend is Lovable Cloud (checked 2026-11-30), so hosting the repo version elsewhere would need a database the team owns.

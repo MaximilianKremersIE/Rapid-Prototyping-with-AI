@@ -1,7 +1,7 @@
 ---
 name: pricing-and-metrics
-description: LookaHome pricing as built (Free / Premium EUR 14 a month), why it might fit, and the metrics we would track; all pricing and fit claims are UNTESTED
-sources: [https://looka-home-design.lovable.app/pricing (read 2026-11-30), personas/ai-persona-01.md, personas/ai-persona-02.md, experiment-card.md, decisions.md]
+description: LookaHome pricing as built (Free / Premium EUR 14, one payment per search since 2026-12-01), why it might fit, and the metrics we would track; all pricing and fit claims are UNTESTED
+sources: [https://looka-home-design.lovable.app/pricing (read 2026-11-30; one-time change deployed 2026-12-01), user-feedback.md, personas/ai-persona-01.md, personas/ai-persona-02.md, experiment-card.md, decisions.md]
 aliases: [pricing, metrics, business model]
 ---
 
@@ -9,9 +9,11 @@ aliases: [pricing, metrics, business model]
 
 Labels as in [assumptions.md](assumptions.md#evidence-status-labels). **No student has been asked to pay and no price has been tested.**
 
-## Pricing as built (live site, read 2026-11-30)
+## Pricing as built (live site, updated 2026-12-01)
 
-| | Free | Premium (EUR 14/month) |
+**Changed on 2026-12-01: Premium is a one-time payment, not a subscription** ([decision 10](decisions.md)). Reason: the value is tied to a deadline. A student needs Premium for one intense search window (from first look to signing), not month after month. The amount stays EUR 14 as a placeholder. Neither the model nor the amount has been tested with students.
+
+| | Free | Premium (EUR 14, one-time, for the whole search) |
 |---|---|---|
 | Questionnaire and ranked matches | all | all |
 | Home detail views (address, photos, link, description) | 3 | unlimited |
@@ -23,7 +25,8 @@ The site labels this "prototype pricing for research purposes". Users cannot upg
 
 ## Why this price might fit (HYPOTHESIS, untested)
 
-- Students pay no agency fee by law in many rentals (Ley 12/2023, pending legal review), so a small one-off or monthly fee is the only student-side revenue left.
+- Students pay no agency fee by law in many rentals (Ley 12/2023, pending legal review), so a small fee is the only student-side revenue left.
+- One payment fits the job better than a subscription: the search ends when the student signs, and a monthly charge would bill students after the job is done or push them to cancel mid-search. HYPOTHESIS, untested.
 - The free tier gives the whole ranked shortlist, so the core promise is testable without payment; Premium charges for the moment of decision (details, questions, landlord messages).
 - EUR 14 was picked as a placeholder, not from evidence. Persona 02 (n=1) is the likeliest payer; persona 01 is price-sensitive.
 
@@ -40,11 +43,11 @@ The site labels this "prototype pricing for research purposes". Users cannot upg
 | Input | Unit | How to obtain it |
 |---|---|---|
 | B | € per month | All AI charges for paid and free users, plus incremental hosting, Maps and support costs assigned to this service. Include charged failures and multi-turn summaries. |
-| N | paying subscriber-months in that month | Paid subscriptions, or an explicitly labelled scenario. The prototype has no checkout. |
-| f | € per paying subscriber-month | Fixed collection fees under the assumed monthly billing arrangement. |
-| r | fraction of monthly price | Percentage collection fees, expressed as a decimal below 1. |
+| N | new paying students in that month | One-time Premium purchases, or an explicitly labelled scenario. The prototype has no checkout. |
+| f | € per payment | Fixed collection fee per one-time payment. |
+| r | fraction of the price | Percentage collection fees, expressed as a decimal below 1. |
 
-With one monthly payment per subscriber and prices stated before tax, the **monthly break-even floor** is **(B / N + f) / (1 − r)** in € per paying subscriber-month, for N greater than zero. At the €14 price, the cost allowance B/N is at most €14 × (1 − r) − f. Record any omitted overhead before using this as a business-wide floor. With no paying subscribers or measured operating spend, the current numerical floor is unknown.
+With one payment per student and prices stated before tax, the **break-even floor** is **(B / N + f) / (1 − r)** in € per paying student, for N greater than zero, where B must cover everything those students use during their whole search (spread over several months if the search lasts longer than one). At the €14 price, the cost allowance per paying student is at most €14 × (1 − r) − f, for the full search, not per month. Record any omitted overhead before using this as a business-wide floor. With no paying students or measured operating spend, the current numerical floor is unknown.
 
 For the AI line in a scenario, multiply successful first-turn questions per month by the measured € per successful first-turn answer. Budget separately for message drafts, summaries and other usage outside that benchmark. The deterministic shortlist uses no model calls. [Benchmark and scoring sheet](../prototype/cost-benchmark.md)
 

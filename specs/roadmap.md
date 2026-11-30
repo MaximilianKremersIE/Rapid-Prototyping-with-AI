@@ -19,7 +19,9 @@ Cards 1–3 are unrun. The [experiment cards](../evidence-log/experiment-card.md
 
 **Export status (2026-11-30).** The full app is in `prototype/` (exported from Lovable commit `588a306`). At team-repo commit `5673857`, all 18 tests passed, TypeScript reported zero errors and the production build succeeded. Lovable publishes the live site.
 
-## Current behaviour (live site, checked 2026-11-30)
+## Current behaviour (live site, checked 2026-11-30; updated 2026-12-01)
+
+- **Since 2026-12-01 (user test P1, requirements R7-R8):** every result card and home page says whether utilities are included (only when the listing says so) or "not displayed: ask the landlord", and that the total monthly cost is not confirmed yet. Locked homes show a plain panel instead of a stock photo. Premium is presented as a one-time payment per search. Footer `v2026.12.01-final`.
 
 - 10-step questionnaire (arrival date, campus, bedrooms, bathrooms, budget, neighbourhood feel, nearby places, amenities, commute, priorities) works for anonymous visitors; the budget step shows a live count of matching flats.
 - After the questionnaire, a visitor must create a profile to see matches (gate works).

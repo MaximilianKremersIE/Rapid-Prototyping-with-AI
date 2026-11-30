@@ -29,6 +29,8 @@ aliases: []
 
 **Submission baseline, 30 Nov 2026, `5673857`.** The isolated fixture run reproduced P1 2/3, P2 2/3 and P3 3/3 against the existing single-reviewer labels. All 18 tests passed. The two human judgements remain open.
 
+**User-test change, 2026-12-01 (R7, R8).** Round 1 participant P1 (a real student, not fixture profile P1) could not tell the monthly cost without a prompt and picked a "visual favourite" ([user-feedback.md](../../evidence-log/user-feedback.md)). Tests U1-U3 and N1-N2 were written from R7 and R8. Run against the code before the change (`b22b392`) they fail, because the cost and photo helpers do not exist (re-checked 2026-12-01). After the smallest change all 23 tests pass, `tsc` reports 0 errors and the build succeeds. Deployed to the live site on 2026-12-01 (Lovable commit `0b5c447`, footer `v2026.12.01-final`; all 10 changed files match this repo by SHA-256). Whether students now read the cost correctly is the Round 2 retest, not yet run.
+
 ## Reconciling the two shortlists
 
 **TODO (team).** Before the next run, date and confirm the proposed threshold of at least two of three homes in common for **each** of P1, P2 and P3. Give the reviewer only the [standalone worksheet](../../prototype/eval/fixtures/blind-review.txt) and save their dated response before showing either prior shortlist. P4 is the empty-result case in the [filter validation](../2026-11-29-profile-to-matches/validation.md).

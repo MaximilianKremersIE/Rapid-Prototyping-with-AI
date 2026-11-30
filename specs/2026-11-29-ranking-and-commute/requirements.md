@@ -1,7 +1,7 @@
 ---
 name: requirements-ranking-and-commute
 description: Requirements for ranking passing homes, giving plain reasons, and scoring commute to both campuses
-sources: [../mission.md, ../../prototype/src/lib/match.ts]
+sources: [../mission.md, ../../prototype/src/lib/match.ts, ../../evidence-log/user-feedback.md]
 aliases: [sub-feature 2]
 ---
 
@@ -17,6 +17,8 @@ Code under spec: `matches()`, `campusMinutes()`, `weightsFromRank()`, `ranksOf()
 - R4. Missing data is neutral (0.5), never best or worst.
 - R5. Same input, same ranking (deterministic).
 - R6. For commute "both campuses", the longer commute is used, so a home 15 min from one and 50 from the other is not ranked as close.
+- R7. **Added 2026-12-01 (user test, participant P1).** Every result card and home page shows what is known about the monthly cost: the rent, and utilities as "included" only when the listing says so. Otherwise it says "Utilities not displayed: ask the landlord" and "Total monthly cost not confirmed yet". The app never estimates a utilities amount.
+- R8. **Added 2026-12-01 (user test, participant P1).** Only the home's real listing photo is shown. A home without one (locked on the free plan) shows a plain panel, never a stand-in or stock photo.
 
 ## Named cases
 
@@ -28,5 +30,12 @@ Code under spec: `matches()`, `campusMinutes()`, `weightsFromRank()`, `ranksOf()
 | K4 **failure** | commute missing for all homes | ranking still returns; commute weight neutral |
 | K5 | priorities ranked price first | cheapest passing home outranks the closest one when the price gap is large |
 | K6 determinism | run twice | identical order |
+| U1 | listing does not mention bills | rent shown; utilities "not displayed"; total not confirmed |
+| U2 | listing says bills are included | utilities "included"; total equals the rent |
+| U3 **failure** | bills marked as not found | still "not displayed", never "included" |
+| N1 | locked home, no real photo | no photo source (plain panel) |
+| N2 | home with its idealista photo | that photo is used |
 
-K1-K2 are in `prototype/eval/match.eval.test.ts`; K3-K6 are in `prototype/eval/ranking.test.ts`, all passing.
+K1-K2 are in `prototype/eval/match.eval.test.ts`; K3-K6 are in `prototype/eval/ranking.test.ts`; U1-U3 and N1-N2 are in `prototype/eval/p1-feedback.test.ts`. All passing.
+
+Fixture profiles P1-P4 (in `prototype/eval/fixtures/`) are synthetic. They are not the user-test participant called P1 in [user-feedback.md](../../evidence-log/user-feedback.md).

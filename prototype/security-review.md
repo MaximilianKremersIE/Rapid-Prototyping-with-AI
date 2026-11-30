@@ -83,7 +83,7 @@ A separate reviewer agent read the fixer's diff. It found two must-fix problems,
 ## Applied to the live site (2026-11-30, ~15:05 Madrid)
 
 - **Database:** `db-hardening/2026-11-30_security_caps.sql` applied to the live Lovable Cloud database with the owner's approval. Checked afterwards: view-cap trigger present, AI and favourites caps in the functions, `listing_features` no longer callable by browsers, answers size check present; no existing free user was over the 3-view cap.
-- **Code:** the reviewed fixes were applied in a Lovable draft, verified file by file against this repo (SHA-256 of every changed file matches `prototype/src` at the same commit, except one line, below), merged and published. The footer shows `v2026.11.30-final`.
+- **Code:** the reviewed fixes were applied in a Lovable draft, verified file by file against this repo (SHA-256 of every changed file matches `prototype/src` at the same commit, except one line, below), merged and published. The footer showed `v2026.11.30-final`. On 2026-12-01 the same method deployed the P1 user-test changes (10 files, all hashes matching; footer `v2026.12.01-final`). Those changes touch display text and photos only, no data access or AI.
 - **One known difference:** Lovable's `src/lib/maps.ts` still has the Google Maps browser key as a fallback; this repo reads it from `VITE_GOOGLE_MAPS_KEY` only. A browser Maps key is public by design and must be restricted by HTTP referrer in Google Cloud; rotating it is TODO (team).
 
 ## Export fidelity check

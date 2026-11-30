@@ -2,7 +2,7 @@
 
 Give this whole file to your AI (Claude, ChatGPT, Gemini, Codex) at the start of a session, then name the task you own from the team's to-do doc. If your AI can open the repository, it should read `AGENTS.md` first; this file adds the context that is not in the code.
 
-**Written:** 2026-11-30, 15:00 Madrid; **updated 15:20** after the live site was republished. By Claude for Francisco, who has handed the remaining work to the team.
+**Written:** 2026-11-30, 15:00 Madrid; **updated 15:20** after the live site was republished; **updated 2026-12-01, 00:30** after acting on the first user test (participant P1). By Claude for Francisco, who has handed the remaining work to the team.
 
 ## 1. What the project is
 
@@ -15,7 +15,7 @@ Give this whole file to your AI (Claude, ChatGPT, Gemini, Codex) at the start of
 - **Scope decisions:**
   - whole flats only, €500–4,000 (shared rooms are not coming back)
   - free tier: 3 full home views, 5 favourites, 3 AI questions
-  - Premium is €14/month, untested, and nobody can pay: a demo code unlocks it
+  - Premium is €14 **one-time per search** (changed from a monthly subscription on 1 Dec, decision 10), untested, and nobody can pay: a demo code unlocks it
 - **Primary persona:** persona 01, the "Deadline Panic Settler" (budget about €600–900, starts late). Known limit: only 30 of 600 flats cost under €950, so most of them see few matches. Say so honestly.
 
 ## 2. Deadlines
@@ -29,8 +29,8 @@ Give this whole file to your AI (Claude, ChatGPT, Gemini, Codex) at the start of
 | What | Where |
 |---|---|
 | Team repo (merge target) | https://github.com/MaximilianKremersIE/Rapid-Prototyping-with-AI, owner Maximilian, who approves PRs |
-| Latest work not yet merged | branch `feat/phase2-qa` on https://github.com/fmieiroieu2023-lab/Rapid-Prototyping-with-AI |
-| Live site | https://looka-home-design.lovable.app, built and published from **Lovable** (project "Home Base Madrid", IE University workspace, under Francisco's account). Since 30 Nov 15:05 it runs the reviewed code from this repo; the footer shows `v2026.11.30-final`. Deployed files match `prototype/src` except one line in `src/lib/maps.ts` (Lovable keeps the public Maps key as a fallback) |
+| Latest work not yet merged | branch `feat/p1-feedback` on https://github.com/fmieiroieu2023-lab/Rapid-Prototyping-with-AI (built on Maximilian's `codex/course-submission`) |
+| Live site | https://looka-home-design.lovable.app, built and published from **Lovable** (project "Home Base Madrid", IE University workspace, under Francisco's account). Since 1 Dec 00:17 it runs branch `feat/p1-feedback` (Lovable commit `0b5c447`); the footer shows `v2026.12.01-final`. Deployed files match `prototype/src` except one line in `src/lib/maps.ts` (Lovable keeps the public Maps key as a fallback) |
 | Database | Lovable Cloud (Postgres with row-level security), managed from the Lovable project; not a Supabase account we own |
 | Rules for coding agents | `AGENTS.md` (repo root) |
 | Constitution | `specs/mission.md`, `specs/tech-stack.md` (stack, AI Fit Decision, run and undo), `specs/roadmap.md` (includes Current behaviour) |
@@ -41,7 +41,7 @@ Give this whole file to your AI (Claude, ChatGPT, Gemini, Codex) at the start of
 | Tests and ground truth | `prototype/eval/`: `fixtures/listings.fixture.ts` (12 synthetic flats), `fixtures/profiles.fixture.ts` (4 profiles with hand labels), `*.test.ts` |
 | Security review | `prototype/security-review.md` (findings, fixes, export fidelity check); database fix in `prototype/db-hardening/` is **applied** to the live database |
 | Deployment notes | `prototype/DEPLOYMENT.md` |
-| Evidence | `evidence-log/`: decisions, user-feedback (empty), pricing-and-metrics, ai-usage-log, personas, assumptions, experiment-card |
+| Evidence | `evidence-log/`: decisions, user-feedback (Round 1: 1 of 3 sessions), pricing-and-metrics, ai-usage-log, personas, assumptions, experiment-card |
 | Economics | `evidence-log/pricing-and-metrics.md`, `prototype/cost-benchmark.md` (method only, not measured) |
 | Course helper prompts | `downloads/ai-prompt-*.md`. Use `ai-prompt-build-loop.md` for any code change |
 
@@ -62,7 +62,7 @@ Give this whole file to your AI (Claude, ChatGPT, Gemini, Codex) at the start of
 ```
 cd prototype
 npm install
-npm test              # 18 tests, synthetic data, no network
+npm test              # 23 tests, synthetic data, no network
 npx tsc --noEmit      # must stay at 0 errors
 npm run build         # needs VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY set (any value works for a build check)
 ```
@@ -87,8 +87,8 @@ Owners are in the team's doc "LookaHome — What's left before the final hand-in
 
 | Task | Change these files | Notes |
 |---|---|---|
-| User testing round 1 (≥3 real IE international first-time renters) | `evidence-log/user-feedback.md` | Protocol and proposed threshold are already in the file. Record pseudonym, fit, task, threshold set before, observations, limitations |
-| Change from round 1, then retest (round 2) | the feature's `requirements.md` → test in `prototype/eval/` → code → `user-feedback.md` | The finding → change → retest chain is what earns 9–10 |
+| User testing round 1 (≥3 real IE international first-time renters) | `evidence-log/user-feedback.md` | **1 of 3 done** (P1, 30 Nov, William). Two more needed, ideally persona 01 (P1's budget is persona 02 level). Also: check P1's flat listing (pets, utilities) and the summary against the recording |
+| Change from round 1, then retest (round 2) | `user-feedback.md` (Round 2 table) | **Change is done and live** (R7 utilities line, R8 no stock photos; tests U1-U3, N1-N2). Left: run the retest with P1 on the same flat, using the plan in `user-feedback.md`, and record the outcome |
 | Confirm ground truth with a person | `prototype/eval/fixtures/profiles.fixture.ts`, both `specs/*/validation.md` | Label blind, set the threshold before running `npm test`, then record score + `git rev-parse --short HEAD`. Open disagreements: P1 (algorithm F10 vs label F09), P2 (F05 vs F11) |
 | Rotate keys (owner: Francisco) | Google Cloud → Credentials (Maps key: restrict to the LookaHome domain), Lovable → project settings → Secrets (`ADMIN_PASSCODE`, `DEMO_PREMIUM_CODE`) | A person types new secrets, never an AI. Record the date in `evidence-log/decisions.md` row 6 |
 | Signed-in live tests and prompt-injection try | `prototype/security-review.md`, `specs/roadmap.md` Current behaviour | Use a test account, never real personal data |
@@ -101,7 +101,9 @@ Owners are in the team's doc "LookaHome — What's left before the final hand-in
 | Rehearse | none | Demo on the live site, switching to the backup recording, and everyone answering questions outside their own area (final-project guide, section 4) |
 | If the version changes before the tag | `prototype/src/lib/version.ts`, then republish in Lovable | The footer label must match what is tagged `final` |
 
-## 6b. Done on 30 Nov (don't redo)
+## 6b. Done on 30 Nov and 1 Dec (don't redo)
+
+- 1 Dec: P1 changes deployed and verified by hash (utilities line, no stock photos, one-time Premium, footer `v2026.12.01-final`). Docs, specs and deck slide 7 updated.
 
 - The database hardening is applied live: free view cap, AI and favourites caps enforced in the database, the keyword function is no longer callable by browsers, and saved answers have a size limit.
 - The reviewed code fixes are live, with the footer version label.
