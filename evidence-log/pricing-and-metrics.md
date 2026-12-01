@@ -51,6 +51,8 @@ With one payment per student and prices stated before tax, the **break-even floo
 
 For the AI line in a scenario, multiply successful first-turn questions per month by the measured € per successful first-turn answer. Budget separately for message drafts, summaries and other usage outside that benchmark. The deterministic shortlist uses no model calls. [Benchmark and scoring sheet](../prototype/cost-benchmark.md)
 
+Planning estimate by model (not a measurement), with the switching rule: [model selection](../prototype/model-selection.md).
+
 ## Presentation metric and three guardrails
 
 These are **proposed targets**. The signing outcome uses Card 2's 5–10-person pilot. The guardrails can be observed in the initial usability round with at least three participants. Report counts alongside percentages.
