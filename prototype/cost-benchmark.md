@@ -2,6 +2,8 @@
 
 **Status (2026-11-30): not measured.** No paired test of the AI assistant has been run, so there is no cost per successful task yet. This file states the method and the known cost inputs so the measurement can be run and recorded here.
 
+Model choice, price estimate for three candidates and the rule for switching: [model selection](model-selection.md).
+
 ## Task under test
 
 The in-listing assistant (`src/lib/agent.functions.ts`) answers one student question about one home, using only the home's data.
