@@ -7,7 +7,7 @@ aliases: [pricing, metrics, business model]
 
 # Pricing and metrics
 
-Labels as in [assumptions.md](assumptions.md#evidence-status-labels). **No student has been asked to pay and no price has been tested.** Update 2026-12-01: two test participants (PT2, PT3) each picked EUR 14 from four listed one-off prices. A stated preference with leading framing, not a payment or a price test ([user feedback](user-feedback.md#round-1)).
+Labels as in [assumptions.md](assumptions.md#evidence-status-labels). **No student has been asked to pay and no price has been tested.**
 
 ## Pricing as built (live site, updated 2026-12-01)
 
@@ -50,10 +50,6 @@ The site labels this "prototype pricing for research purposes". Users cannot upg
 With one payment per student and prices stated before tax, the **break-even floor** is **(B / N + f) / (1 − r)** in € per paying student, for N greater than zero, where B must cover everything those students use during their 90 days of Premium. At the €14 price, the cost allowance per paying student is at most €14 × (1 − r) − f, for the full 90 days, not per month. Record any omitted overhead before using this as a business-wide floor. With no paying students or measured operating spend, the current numerical floor is unknown.
 
 For the AI line in a scenario, multiply successful first-turn questions per month by the measured € per successful first-turn answer. Budget separately for message drafts, summaries and other usage outside that benchmark. The deterministic shortlist uses no model calls. [Benchmark and scoring sheet](../prototype/cost-benchmark.md)
-
-### Desk estimate, 1 December 2026 (not a measurement)
-
-At OpenAI list prices and assumed token counts, one answer costs about USD 0.02 to 0.10, and EUR 14 less VAT and card fee covers about 125 to 500 answers. The monthly cap allows 600 over three months. Gateway rate and real usage are unknown. Assumptions and sources: [desk research](../supporting/research/desk-research-2026-12-01.md#1-ai-cost-list-price-estimate-the-benchmark-is-still-not-run).
 
 ## Presentation metric and three guardrails
 
