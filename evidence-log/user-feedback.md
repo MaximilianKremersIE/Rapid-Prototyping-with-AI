@@ -1,13 +1,13 @@
 ---
 name: user-feedback
-description: User testing log for LookaHome; rounds, participants, tasks, pass threshold and what changed. Round 1 has three recorded sessions (PT1-PT3); Round 2 not run.
+description: User testing log for LookaHome; rounds, participants, tasks, pass threshold and what changed. Round 1 has three recorded sessions (PT1-PT3); a short unrecorded retest with the same three is dated 30 Nov.
 sources: [../specs/mission.md]
 aliases: [user testing, feedback]
 ---
 
 # User feedback
 
-**Status 2026-12-01: three Round 1 sessions recorded (PT1 on 30 Nov, moderated by William; PT2 and PT3 on Saturday 28 Nov, moderated by Will, both before the utilities change). The PT2 and PT3 notes still need checking against the recordings. The Round 2 retest is still to run.** Do not fill this file with anything that did not happen. "PT1", "PT2" and "PT3" are real participants. The ranking tests use synthetic profiles named P1-P4, which are not people.
+**Status 2026-12-01: three Round 1 sessions recorded (PT1 on 27 Nov, moderated by William; PT2 and PT3 on Saturday 28 Nov, moderated by Will, both before the utilities change). The PT2 and PT3 notes still need checking against the recordings. A Round 2 retest was reported for 30 Nov; it did not run the planned cost task, and the version tested needs confirming.** Do not fill this file with anything that did not happen. "PT1", "PT2" and "PT3" are real participants. The ranking tests use synthetic profiles named P1-P4, which are not people.
 
 ## Moderator's guide
 
@@ -59,6 +59,12 @@ Select a change supported by a recorded session. Update the linked requirement, 
 
 | Date, pseudonym, eligibility and consent | Returning or new? | Task outcome and help given | Matches shown, shortlist judgment and next step | Did the original difficulty recur? Evidence and limitations |
 |---|---|---|---|---|
-| | | | | |
+| 30 Nov 2026 · PT1 · run by Will | Returning | About 5 minutes alone on the live site, not told what had changed. Noticed the change and found the site improved | Not recorded | Not established: nobody was asked the monthly cost |
+| 30 Nov 2026 · PT2 · run by Will | Returning | Same setup. Did not notice a change | Not recorded | Not established: nobody was asked the monthly cost |
+| 30 Nov 2026 · PT3 · run by Will | Returning | Same setup. Noticed an improvement | Not recorded | Not established: nobody was asked the monthly cost |
+
+**Retest result.** 2 of 3 noticed an improvement (PT1, PT3); PT2 did not notice a change. As described by the team, the change shows a price that includes utilities where that is known, and says clearly when it has no utilities information.
+
+**Limits.** Reported by a team member on 1 Dec, after the session; no recording or contemporaneous notes. The planned pass test (state the monthly cost and what is unknown, unaided) was not run, so this does not show that the cost problem is solved. All three had seen the earlier version. **TODO (team):** confirm the date and the version tested. [DEPLOYMENT.md](../prototype/DEPLOYMENT.md) records the utilities change going live on 1 Dec at 00:17, after 30 Nov.
 
 **TODO (team) after the retest.** Report the round 1 and round 2 counts, each with its denominator. Identify what improved, persisted or became harder. Note changes in participants, criteria, inventory or assistance that limit the comparison, and record the next decision.
