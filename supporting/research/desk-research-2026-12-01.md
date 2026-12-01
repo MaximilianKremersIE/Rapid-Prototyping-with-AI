@@ -64,7 +64,8 @@ An IE [student guide page](https://www.ie.edu/student-guide/mif-en-sep-2025/stud
 
 - IE master's new intake by campus.
 - Share of IE international students living with family or in residences.
-- So the number needing a private rental stays **unresolved** ([market sizing](../market/market-sizing.md)).
+- So the number needing a private rental has no sourced value. [Market sizing](../market/market-sizing.md) now gives an **estimate** of about 900 to 1,200 using an assumed 10–30% living with family or in residences.
+- General aggregators such as Mitula exist and were not in the [competitor comparison](../market/competitors.md).
 
 ## 7. Cannot be done from a desk
 
