@@ -48,4 +48,4 @@ Also: `npx tsc --noEmit` (must stay at 0 errors) and `npm run build`. The live s
 
 ## Next task
 
-Task groups 1 and 2 and the Round 1 change (R7, R8) are done (26 tests pass). Next: run the Round 2 retest (plan in [user-feedback.md](evidence-log/user-feedback.md)) and review the two ranking label disagreements with the second labeller ([validation.md](specs/2026-11-29-ranking-and-commute/validation.md)).
+Task groups 1 and 2 and the Round 1 change (R7, R8) are done (26 tests pass). Next: run the planned Round 2 cost task (the reported retest skipped it; plan in [user-feedback.md](evidence-log/user-feedback.md)) and review the two ranking label disagreements with the second labeller ([validation.md](specs/2026-11-29-ranking-and-commute/validation.md)).
