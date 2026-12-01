@@ -13,6 +13,12 @@ Status 1 December 2026: prices are planning estimates; live cost per successful 
 
 Keep GPT-6 Astra as the prototype baseline for the in-listing assistant. It is already wired into the Lovable gateway at low reasoning effort in prototype/src/lib/ai.server.ts. The shortlist uses deterministic rules. The assistant’s job is narrower: answer a renter in English or Spanish from one listing and recognise when the listing cannot answer. An invented utility charge, deposit or move-in date could change a student’s decision. This gives us a reason to require reliable handling of missing facts before switching. The original implementation confirms the model choice. The comparison defines what would justify continuing to pay its premium. Relative quality and live cost per successful answer remain open.
 
+## Claude Sonnet 5.5: tried, switch planned
+
+**Team position (1 December 2026):** keep GPT-6 Astra for now because it is what the assistant is built on. Claude Sonnet 5.5 is a fifth of the price at list rates, so the team plans to switch once it is integrated and passes the ten-question test.
+
+**Trial, as reported by a team member:** Claude Sonnet was tried in the app's listing assistant, on the version before the utilities update. There were occasional bugs and error messages. The cause (gateway, our setup or the model) is not established. **Not recorded:** who ran it, date, exact model, error text, screenshot and how often it failed. This repository holds no code for the trial. **TODO (team):** record those details.
+
 ## Price comparison (USD)
 
 Planning assumptions from the team’s 1 December comparison: 1,500 input and 500 billed output tokens per first-turn request. Billed output includes reasoning. The app’s 1,550-token output cap is a maximum.
