@@ -72,7 +72,7 @@ An IE [student guide page](https://www.ie.edu/student-guide/mif-en-sep-2025/stud
 | Open item | Who | How |
 |---|---|---|
 | Human labels for the ground truth | Two team members, separately | [blind worksheet](../../prototype/eval/fixtures/blind-review.txt), save dated answers before comparing |
-| Two more test sessions and the PT1 retest | Moderator | [protocol](../../evidence-log/user-feedback.md) |
+| Check the PT2 and PT3 notes; run the retest | Moderator | [protocol](../../evidence-log/user-feedback.md) |
 | Supply audit (2 weeks, landlord replies) | Supply lead | [Card 1](../../evidence-log/experiment-card.md), [template](supply-audit-template.csv) |
 | Measured cost per successful task | Lovable billing owner | [ten cases](../../prototype/cost-benchmark.md) |
 | Public access, signed-in checks, key rotation | Francisco | [security review](../../prototype/security-review.md) |

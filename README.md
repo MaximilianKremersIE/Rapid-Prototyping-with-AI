@@ -27,7 +27,7 @@ IE University, Rapid Prototyping with AI, Group Projects I and II (final submiss
 | [briefs/](briefs/) | One work order per task group |
 | [specs/](specs/mission.md) | Constitution (mission, tech stack, roadmap) and feature specs |
 | [evidence-log/decisions.md](evidence-log/decisions.md) | Phase 2 decisions, marked PROPOSED until confirmed |
-| [evidence-log/user-feedback.md](evidence-log/user-feedback.md) | User testing protocol; Round 1 has three recorded sessions (PT1-PT3; PT3 eligibility unconfirmed) and the change PT1 led to |
+| [evidence-log/user-feedback.md](evidence-log/user-feedback.md) | User testing protocol; Round 1 has three recorded sessions (PT1-PT3) and the change PT1 led to |
 | [prototype/README.md](prototype/README.md) | Prototype v0 link (Lovable) and PDF export (TODO: team) |
 | [prototype/backup/](prototype/backup/) | Backup demo: 38-second recording and offline interactive version |
 | [supporting/verification.md](supporting/verification.md) | What "verified" means, verification levels, scam red flags, tests |
@@ -54,14 +54,14 @@ IE University, Rapid Prototyping with AI, Group Projects I and II (final submiss
 | Cost per successful task | [Ten fixed questions, reviewer key and billing sheet](prototype/cost-benchmark.md) · cost remains unmeasured |
 | Validation against ground truth | [first-labeller results](specs/2026-11-29-ranking-and-commute/validation.md); second labeller pending |
 | Decisions | [evidence-log/decisions.md](evidence-log/decisions.md) |
-| User testing | [evidence-log/user-feedback.md](evidence-log/user-feedback.md): Round 1, **3 sessions recorded** (PT1-PT3; PT2 and PT3 notes unchecked, PT3 eligibility unconfirmed). Change made and live (utilities line, no stock photos); Round 2 retest not run |
+| User testing | [evidence-log/user-feedback.md](evidence-log/user-feedback.md): Round 1, **3 sessions recorded** (PT1-PT3; PT2 and PT3 notes unchecked). Change made and live (utilities line, no stock photos); Round 2 retest not run |
 | Deployment | [Run, publish and undo](prototype/DEPLOYMENT.md) · footer `v2026.12.01-final` checked on the live site on 1 Dec. The live site runs Lovable commit `3c7df56`, whose app files match `prototype/src` (one known difference in `maps.ts`). |
 | Presentation | [Group Presentation II · download the PowerPoint](supporting/LookaHome-Group-Presentation-II.pptx) |
-| Desk research (unchecked) | [1 December: cost estimate, fee law, listing terms, open work](supporting/research/desk-research-2026-12-01.md) · [revised deck draft](supporting/LookaHome-Group-Presentation-II-v5.pptx) |
+| Desk research (unchecked) | [1 December: cost estimate, fee law, listing terms, open work](supporting/research/desk-research-2026-12-01.md) · [revised deck draft](supporting/LookaHome-Group-Presentation-II-v6.pptx) |
 | Backup demo | [38-second MP4 recording](prototype/backup/demo-backup.mp4) · [Interactive version · download and open locally](prototype/backup/demo-backup.html). Both show a condensed questionnaire and real matching outputs on twelve synthetic flats. |
 | AI use | [evidence-log/ai-usage-log.md](evidence-log/ai-usage-log.md) |
 
-**Known gaps:** user testing has two unchecked session notes, one unconfirmed eligibility and no Round 2 retest yet; one labeller only; whole flats only, so persona 01 is served only where a flat fits their budget; cost per task not measured; legal review not done; experiment Cards 1-3 not run.
+**Known gaps:** user testing has two unchecked session notes and no Round 2 retest yet; one labeller only; whole flats only, so persona 01 is served only where a flat fits their budget; cost per task not measured; legal review not done; experiment Cards 1-3 not run.
 
 ### Team checklist for hand-in and rehearsal
 
