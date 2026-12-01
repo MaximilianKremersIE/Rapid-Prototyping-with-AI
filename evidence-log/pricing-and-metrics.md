@@ -51,6 +51,10 @@ With one payment per student and prices stated before tax, the **break-even floo
 
 For the AI line in a scenario, multiply successful first-turn questions per month by the measured € per successful first-turn answer. Budget separately for message drafts, summaries and other usage outside that benchmark. The deterministic shortlist uses no model calls. [Benchmark and scoring sheet](../prototype/cost-benchmark.md)
 
+### Desk estimate, 1 December 2026 (not a measurement)
+
+At OpenAI list prices and assumed token counts, one answer costs about USD 0.02 to 0.10, and EUR 14 less VAT and card fee covers about 125 to 500 answers. The monthly cap allows 600 over three months. Gateway rate and real usage are unknown. Assumptions and sources: [desk research](../supporting/research/desk-research-2026-12-01.md#1-ai-cost-list-price-estimate-the-benchmark-is-still-not-run).
+
 ## Presentation metric and three guardrails
 
 These are **proposed targets**. The signing outcome uses Card 2's 5–10-person pilot. The guardrails can be observed in the initial usability round with at least three participants. Report counts alongside percentages.

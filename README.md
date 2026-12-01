@@ -57,6 +57,7 @@ IE University, Rapid Prototyping with AI, Group Projects I and II (final submiss
 | User testing | [evidence-log/user-feedback.md](evidence-log/user-feedback.md): Round 1, **1 of 3 sessions** (PT1, 30 Nov). Change made and live (utilities line, no stock photos); Round 2 retest not run |
 | Deployment | [Run, publish and undo](prototype/DEPLOYMENT.md) · footer `v2026.12.01-final` checked on the live site on 1 Dec. The live site runs Lovable commit `3c7df56`, whose app files match `prototype/src` (one known difference in `maps.ts`). |
 | Presentation | [Group Presentation II · download the PowerPoint](supporting/LookaHome-Group-Presentation-II.pptx) |
+| Desk research (unchecked) | [1 December: cost estimate, fee law, listing terms, open work](supporting/research/desk-research-2026-12-01.md) · [revised deck draft](supporting/LookaHome-Group-Presentation-II-v4.pptx) |
 | Backup demo | [38-second MP4 recording](prototype/backup/demo-backup.mp4) · [Interactive version · download and open locally](prototype/backup/demo-backup.html). Both show a condensed questionnaire and real matching outputs on twelve synthetic flats. |
 | AI use | [evidence-log/ai-usage-log.md](evidence-log/ai-usage-log.md) |
 
