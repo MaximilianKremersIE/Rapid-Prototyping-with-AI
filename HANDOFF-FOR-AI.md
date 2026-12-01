@@ -41,7 +41,7 @@ Give this whole file to your AI (Claude, ChatGPT, Gemini, Codex) at the start of
 | Tests and ground truth | `prototype/eval/`: `fixtures/listings.fixture.ts` (12 synthetic flats), `fixtures/profiles.fixture.ts` (4 profiles with hand labels), `*.test.ts` |
 | Security review | `prototype/security-review.md` (findings, fixes, export fidelity check); database fix in `prototype/db-hardening/` is **applied** to the live database |
 | Deployment notes | `prototype/DEPLOYMENT.md` |
-| Evidence | `evidence-log/`: decisions, user-feedback (Round 1: 1 of 3 sessions), pricing-and-metrics, ai-usage-log, personas, assumptions, experiment-card |
+| Evidence | `evidence-log/`: decisions, user-feedback (Round 1: 3 sessions; Round 2 retest reported), pricing-and-metrics, ai-usage-log, personas, assumptions, experiment-card |
 | Economics | `evidence-log/pricing-and-metrics.md`, `prototype/cost-benchmark.md` (method only, not measured) |
 | Course helper prompts | `downloads/ai-prompt-*.md`. Use `ai-prompt-build-loop.md` for any code change |
 
@@ -87,7 +87,7 @@ Owners are in the team's doc "LookaHome — What's left before the final hand-in
 
 | Task | Change these files | Notes |
 |---|---|---|
-| User testing round 1 (≥3 real IE international first-time renters) | `evidence-log/user-feedback.md` | **1 of 3 done** (PT1, 30 Nov, William). Two more needed. PT1 counts as eligible (budget shared by two people, about €900–950 each). Also: check PT1's flat listing (pets, utilities) and the summary against the recording |
+| User testing round 1 (≥3 real IE international first-time renters) | `evidence-log/user-feedback.md` | **3 done** (PT1-PT3). Left: check the PT2 and PT3 notes and all session dates against the recordings |
 | Change from round 1, then retest (round 2) | `user-feedback.md` (Round 2 table) | **Change is done and live** (R7 utilities line, R8 no stock photos; tests U1-U3, N1-N2). Left: run the retest with PT1 on the same flat, using the plan in `user-feedback.md`, and record the outcome |
 | Confirm ground truth with a person | `prototype/eval/fixtures/profiles.fixture.ts`, both `specs/*/validation.md` | Label blind, set the threshold before running `npm test`, then record score + `git rev-parse --short HEAD`. Open disagreements: P1 (algorithm F10 vs label F09), P2 (F05 vs F11) |
 | Rotate keys (owner: Francisco) | Google Cloud → Credentials (Maps key: restrict to the LookaHome domain), Lovable → project settings → Secrets (`ADMIN_PASSCODE`, `DEMO_PREMIUM_CODE`) | A person types new secrets, never an AI. Record the date in `evidence-log/decisions.md` row 6 |

@@ -7,7 +7,7 @@ aliases: [pricing, metrics, business model]
 
 # Pricing and metrics
 
-Labels as in [assumptions.md](assumptions.md#evidence-status-labels). **No student has been asked to pay and no price has been tested.**
+Labels as in [assumptions.md](assumptions.md#evidence-status-labels). **No student has paid, and no price has been tested with real payment.** Two participants (PT2, PT3) chose €14 from four one-payment options after a leading explanation; that is a stated preference only ([user-feedback.md](user-feedback.md)).
 
 ## Pricing as built (live site, updated 2026-12-01)
 
