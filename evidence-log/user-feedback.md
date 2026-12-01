@@ -68,3 +68,16 @@ Select a change supported by a recorded session. Update the linked requirement, 
 **Limits.** Reported by a team member on 1 Dec, after the session; no recording or contemporaneous notes. The planned pass test (state the monthly cost and what is unknown, unaided) was not run, so this does not show that the cost problem is solved. All three had seen the earlier version. Will used a preview version before it was published (team, 1 Dec); [DEPLOYMENT.md](../prototype/DEPLOYMENT.md) records the change going live on 1 Dec at 00:17. **TODO (team):** record which preview version, so it can be compared with the published one. **Check the date too:** the utilities change was first built in a Lovable draft at 00:14 Madrid on 1 Dec and published at 00:17, so no version with it existed on 30 Nov. Also, the change does not add utilities to the price: it says "Bills included" only when the listing says so, and otherwise "Utilities not displayed: ask the landlord".
 
 **TODO (team) after the retest.** Report the round 1 and round 2 counts, each with its denominator. Identify what improved, persisted or became harder. Note changes in participants, criteria, inventory or assistance that limit the comparison, and record the next decision.
+
+## Survey reported by the team
+
+Separate from the Round 1 and Round 2 sessions above. A team member reports a survey of 20 students about the prototype's strengths and improvements. Relayed to the AI agent on 1 Dec 2026 as a chart image and a confirmation of the number.
+
+| Liked most | Share | To improve | Share |
+|---|---:|---|---:|
+| Personalised recommendations | 40% | More apartment listings | 35% |
+| Budget filtering | 25% | More accurate and detailed information | 30% |
+| Commute estimates | 20% | Clearer explanation of the ranking | 20% |
+| Simple and intuitive interface | 15% | Shorter questionnaire | 15% |
+
+**Status: not verified.** The form, questions and raw responses are not in this repository and the AI agent has not seen them. **TODO (team):** record the date, who ran it, who was asked (and how many meet the screening criteria), whether all 20 used the prototype and which version, whether each person could choose more than one answer, how consent was obtained, and check the percentages against the raw responses. Until then do not count these students towards the user-testing targets or describe them as test participants.
